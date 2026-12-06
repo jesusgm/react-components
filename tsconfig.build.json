@@ -8,5 +8,5 @@
     "rootDir": "src"
   },
   "include": ["src/components", "src/vite-env.d.ts"],
-  "exclude": ["src/**/*.story.tsx", "src/**/*.stories.tsx", "src/**/*.test.tsx"]
+  "exclude": ["src/**/*.story.tsx", "src/**/*.stories.tsx", "src/**/*.test.tsx", "src/**/*.test.ts"]
 }
