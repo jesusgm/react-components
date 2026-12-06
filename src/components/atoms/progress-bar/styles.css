@@ -1,0 +1,75 @@
+.ds-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+.ds-progress__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.ds-progress__label {
+  font-weight: var(--font-weight-medium);
+}
+
+.ds-progress__value {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-progress__track {
+  position: relative;
+  width: 100%;
+  height: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-neutral);
+}
+
+.ds-progress--sm .ds-progress__track {
+  height: var(--space-1);
+}
+
+.ds-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transition: width var(--duration-normal) var(--easing-standard);
+}
+
+.ds-progress--success .ds-progress__fill { background: var(--color-success); }
+.ds-progress--warning .ds-progress__fill { background: var(--color-warning); }
+.ds-progress--danger .ds-progress__fill { background: var(--color-danger); }
+
+.ds-progress__track--indeterminate .ds-progress__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  animation: ds-progress-indeterminate calc(var(--duration-slower) * 3) var(--easing-standard) infinite;
+}
+
+@keyframes ds-progress-indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-progress__track--indeterminate .ds-progress__fill {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
+}

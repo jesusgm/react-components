@@ -1,0 +1,197 @@
+.ds-sidebar {
+  --ds-sidebar-depth: 0;
+  display: flex;
+  flex-direction: column;
+  width: 16rem;
+  height: 100%;
+  background: var(--color-surface);
+  border-right: var(--border-width-1) solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  transition: width var(--duration-normal) var(--easing-standard);
+  overflow: hidden;
+}
+
+.ds-sidebar--collapsed {
+  width: calc(var(--control-height-md) + var(--space-4) * 2);
+}
+
+.ds-sidebar__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width-1) solid var(--color-border);
+}
+
+.ds-sidebar__header-content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ds-sidebar--collapsed .ds-sidebar__header {
+  justify-content: center;
+}
+
+.ds-sidebar--collapsed .ds-sidebar__header-content {
+  display: none;
+}
+
+.ds-sidebar__collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.ds-sidebar--collapsed .ds-sidebar__collapse {
+  margin-left: 0;
+}
+
+.ds-sidebar__collapse:hover {
+  background: var(--color-neutral);
+  color: var(--color-text);
+}
+
+.ds-sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-4);
+}
+
+.ds-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-sidebar__list--nested {
+  margin-top: var(--space-1);
+}
+
+.ds-sidebar__list[hidden] {
+  display: none;
+}
+
+.ds-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-height-md);
+  padding: 0 var(--space-3);
+  padding-inline-start: calc(var(--space-3) + var(--ds-sidebar-depth) * var(--space-4));
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-sidebar__link:hover {
+  background: var(--color-neutral);
+  color: var(--color-text);
+}
+
+.ds-sidebar__link:focus-visible,
+.ds-sidebar__collapse:focus-visible {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-sidebar__link--active {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.ds-sidebar__link--has-active {
+  color: var(--color-text);
+}
+
+.ds-sidebar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.ds-sidebar__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-sidebar__badge {
+  flex-shrink: 0;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-neutral);
+  color: var(--color-text);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+}
+
+.ds-sidebar__chevron {
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--easing-standard);
+}
+
+.ds-sidebar__chevron--open {
+  transform: rotate(90deg);
+}
+
+.ds-sidebar__footer {
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border-width-1) solid var(--color-border);
+}
+
+/* Collapsed (icon-only) mode */
+.ds-sidebar--collapsed .ds-sidebar__link {
+  justify-content: center;
+  padding: 0;
+}
+
+.ds-sidebar--collapsed .ds-sidebar__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ds-sidebar--collapsed .ds-sidebar__badge,
+.ds-sidebar--collapsed .ds-sidebar__chevron {
+  display: none;
+}
+
+.ds-sidebar--collapsed .ds-sidebar__footer {
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}

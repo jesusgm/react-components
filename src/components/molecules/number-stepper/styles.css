@@ -1,0 +1,69 @@
+.ds-number-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-md);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-number-stepper:hover:not(.ds-number-stepper--disabled) {
+  border-color: var(--color-text-subtle);
+}
+
+.ds-number-stepper:focus-within {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-number-stepper__field {
+  width: 6ch;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+
+.ds-number-stepper__button.ds-button {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-text-muted);
+}
+.ds-number-stepper__button.ds-button:first-child {
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+.ds-number-stepper__button.ds-button:last-child {
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.ds-number-stepper--sm {
+  height: var(--control-height-sm);
+  font-size: var(--font-size-xs);
+}
+
+.ds-number-stepper--lg {
+  height: var(--control-height-lg);
+  font-size: var(--font-size-md);
+}
+
+.ds-number-stepper--invalid,
+.ds-number-stepper--invalid:hover:not(.ds-number-stepper--disabled) {
+  border-color: var(--color-danger);
+}
+
+.ds-number-stepper--disabled {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}

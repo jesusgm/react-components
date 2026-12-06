@@ -1,0 +1,105 @@
+.ds-card {
+  --ds-card-padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  transition:
+    box-shadow var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard);
+}
+
+/* Variants */
+.ds-card--outlined {
+  border-color: var(--color-border);
+}
+
+.ds-card--elevated {
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-md);
+}
+
+.ds-card--filled {
+  background: var(--color-bg-subtle);
+}
+
+/* Padding */
+.ds-card--padding-none { --ds-card-padding: var(--space-0); }
+.ds-card--padding-sm { --ds-card-padding: var(--space-3); }
+.ds-card--padding-md { --ds-card-padding: var(--space-4); }
+.ds-card--padding-lg { --ds-card-padding: var(--space-6); }
+
+/* Interactive */
+.ds-card--interactive {
+  cursor: pointer;
+}
+
+.ds-card--interactive:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-lg);
+}
+
+.ds-card--interactive:focus-visible,
+.ds-card--interactive:has(:focus-visible) {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Parts */
+.ds-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--ds-card-padding) var(--ds-card-padding) 0;
+}
+
+.ds-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.ds-card__title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.ds-card__subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.ds-card__actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--space-1);
+}
+
+.ds-card__body {
+  flex: 1;
+  padding: var(--ds-card-padding);
+}
+
+.ds-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: 0 var(--ds-card-padding) var(--ds-card-padding);
+}
+
+.ds-card__media {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}

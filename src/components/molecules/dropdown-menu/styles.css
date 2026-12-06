@@ -1,0 +1,94 @@
+.ds-dropdown-menu {
+  position: fixed;
+  z-index: var(--z-popover);
+  min-width: 180px;
+  max-height: calc(100vh - var(--space-8));
+  overflow-y: auto;
+  padding: var(--space-1);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  animation: ds-dropdown-menu-in var(--duration-fast) var(--easing-out);
+}
+
+.ds-dropdown-menu:focus {
+  outline: none;
+}
+
+.ds-dropdown-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-dropdown-menu__item:focus {
+  background: var(--color-neutral);
+}
+
+.ds-dropdown-menu__item:focus-visible {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-dropdown-menu__item--danger {
+  color: var(--color-danger-text);
+}
+
+.ds-dropdown-menu__item--danger:focus {
+  background: var(--color-danger-subtle);
+}
+
+.ds-dropdown-menu__item--disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-dropdown-menu__icon {
+  display: inline-flex;
+  width: var(--icon-size-sm);
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+.ds-dropdown-menu__item--danger .ds-dropdown-menu__icon {
+  color: inherit;
+}
+
+.ds-dropdown-menu__group-label {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ds-dropdown-menu__separator {
+  height: 1px;
+  margin: var(--space-1) 0;
+  background: var(--color-border);
+}
+
+@keyframes ds-dropdown-menu-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-dropdown-menu {
+    animation: none;
+  }
+}

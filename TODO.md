@@ -22,67 +22,67 @@ Un componente solo se marca como hecho cuando cumple todo esto:
 
 ## Fase 1 — Formularios
 
-- [ ] **Label** (Átomo · A) — accesibilidad (`htmlFor`); lo usan todos los campos
-- [ ] **TextInput** (Átomo · A) — base de cualquier formulario; usa `--control-height`
-- [ ] **Textarea** (Átomo · A) — campo de texto multilínea
-- [ ] **Checkbox** (Átomo · A) — formularios y selección de filas en Table
-- [ ] **Radio** (Átomo · A) — formularios
-- [ ] **Switch / Toggle** (Átomo · A) — ajustes on/off y cambio de tema
-- [ ] **FormField** (Molécula · A) — Label + campo + texto de ayuda + error
-- [ ] **Select** (Molécula · A) — sustituye al `<select>` nativo de Table
-- [ ] **Refactor de Table**: usar `Select` en lugar del `<select>` nativo (`organisms/table/index.tsx:133`)
+- [x] **Label** (Átomo · A) — accesibilidad (`htmlFor`); lo usan todos los campos
+- [x] **TextInput** (Átomo · A) — base de cualquier formulario; usa `--control-height`
+- [x] **Textarea** (Átomo · A) — campo de texto multilínea
+- [x] **Checkbox** (Átomo · A) — formularios y selección de filas en Table
+- [x] **Radio** (Átomo · A) — formularios
+- [x] **Switch / Toggle** (Átomo · A) — ajustes on/off y cambio de tema
+- [x] **FormField** (Molécula · A) — Label + campo + texto de ayuda + error
+- [x] **Select** (Molécula · A) — sustituye al `<select>` nativo de Table
+- [x] **Refactor de Table**: usar `Select` en lugar del `<select>` nativo (`organisms/table/index.tsx:133`)
 
 ## Fase 2 — Feedback
 
-- [ ] **Spinner** (Átomo · A) — estados de carga (Table, VirtualizedList, Chart)
-- [ ] **Badge / Tag** (Átomo · M) — estados y contadores; TagCloud podría reutilizarlo
-- [ ] **Alert / Banner** (Molécula · A) — usa `--color-success/warning/info/danger`
-- [ ] **Portal** (Infra) — primitiva para overlays; la necesita Toast
-- [ ] **Toast / Notifications + provider** (Organismo · A) — usa `--z-toast`
+- [x] **Spinner** (Átomo · A) — estados de carga (Table, VirtualizedList, Chart)
+- [x] **Badge / Tag** (Átomo · M) — estados y contadores; TagCloud podría reutilizarlo
+- [x] **Alert / Banner** (Molécula · A) — usa `--color-success/warning/info/danger`
+- [x] **Portal** (Infra) — primitiva para overlays; la necesita Toast
+- [x] **Toast / Notifications + provider** (Organismo · A) — usa `--z-toast`
 
 ## Fase 3 — Overlays
 
-- [ ] **useClickOutside** (Infra · hook)
-- [ ] **useFocusTrap** (Infra · hook)
-- [ ] **useControllableState** (Infra · hook) — props controladas o no controladas
-- [ ] **Popover** (Molécula · M) — base de Tooltip, Dropdown y DatePicker
-- [ ] **Tooltip** (Molécula · A) — usa `--z-dropdown`; botones con solo icono
-- [ ] **Dropdown / Menu** (Molécula · A) — menús de acciones
-- [ ] **Modal / Dialog** (Organismo · A) — usa `--z-modal` y `--z-overlay`; con trampa de foco
-- [ ] **Drawer / Sheet** (Organismo · M) — panel lateral
+- [x] **useClickOutside** (Infra · hook)
+- [x] **useFocusTrap** (Infra · hook)
+- [x] **useControllableState** (Infra · hook) — props controladas o no controladas
+- [x] **Popover** (Molécula · M) — base de Tooltip, Dropdown y DatePicker
+- [x] **Tooltip** (Molécula · A) — usa `--z-dropdown`; botones con solo icono
+- [x] **Dropdown / Menu** (Molécula · A) — menús de acciones
+- [x] **Modal / Dialog** (Organismo · A) — usa `--z-modal` y `--z-overlay`; con trampa de foco
+- [x] **Drawer / Sheet** (Organismo · M) — panel lateral
 
 ## Fase 4 — Navegación y layout
 
-- [ ] **Tabs** (Molécula · A) — navegación muy común
-- [ ] **Pagination** (Molécula · A) — extraer de Table
-- [ ] **Refactor de Table**: usar `Pagination`
-- [ ] **Card** (Molécula · A) — contenedor muy común
-- [ ] **Breadcrumb** (Molécula · M) — navegación
-- [ ] **ThemeProvider / useTheme** (Infra) — cambio claro/oscuro
-- [ ] **Header / Navbar** (Organismo · M) — layout de app, con toggle de tema
-- [ ] **Sidebar / NavMenu** (Organismo · M) — layout de app
+- [x] **Tabs** (Molécula · A) — navegación muy común
+- [x] **Pagination** (Molécula · A) — extraer de Table
+- [x] **Refactor de Table**: usar `Pagination`
+- [x] **Card** (Molécula · A) — contenedor muy común
+- [x] **Breadcrumb** (Molécula · M) — navegación
+- [x] **ThemeProvider / useTheme** (Infra) — cambio claro/oscuro
+- [x] **Header / Navbar** (Organismo · M) — layout de app, con toggle de tema
+- [x] **Sidebar / NavMenu** (Organismo · M) — layout de app
 
 ## Fase 5 — Resto, por prioridad
 
 ### Prioridad media
-- [ ] **Avatar** (Átomo · M) — listas y cabeceras
-- [ ] **Link** (Átomo · M) — enlace con estilos del sistema
-- [ ] **Heading / Text** (Átomo · M) — tipografía con `--font-size-*`
-- [ ] **Skeleton** (Átomo · M) — carga de contenido
-- [ ] **ProgressBar** (Átomo · M) — subidas en FileInput, progreso del VideoPlayer
-- [ ] **SearchInput** (Molécula · M) — input con icono y botón de limpiar; filtrado en Table/List
-- [ ] **Accordion** (Molécula · M) — contenido plegable
-- [ ] **EmptyState** (Molécula · M) — Table o List sin datos
-- [ ] **Form** (Organismo · M) — validación y envío con FormField
-- [ ] **Combobox / Autocomplete** (Organismo · M) — Select con búsqueda (Popover + List)
-- [ ] **DatePicker / Calendar** (Organismo · M) — complejo, pero muy demandado
+- [x] **Avatar** (Átomo · M) — listas y cabeceras
+- [x] **Link** (Átomo · M) — enlace con estilos del sistema
+- [x] **Heading / Text** (Átomo · M) — tipografía con `--font-size-*`
+- [x] **Skeleton** (Átomo · M) — carga de contenido
+- [x] **ProgressBar** (Átomo · M) — subidas en FileInput, progreso del VideoPlayer
+- [x] **SearchInput** (Molécula · M) — input con icono y botón de limpiar; filtrado en Table/List
+- [x] **Accordion** (Molécula · M) — contenido plegable
+- [x] **EmptyState** (Molécula · M) — Table o List sin datos
+- [x] **Form** (Organismo · M) — validación y envío con FormField
+- [x] **Combobox / Autocomplete** (Organismo · M) — Select con búsqueda (Popover + List)
+- [x] **DatePicker / Calendar** (Organismo · M) — complejo, pero muy demandado
 
 ### Prioridad baja
-- [ ] **Divider** (Átomo · B) — separadores
-- [ ] **Kbd** (Átomo · B) — atajos en Terminal, Editor y Presenter
-- [ ] **VisuallyHidden** (Átomo · B) — utilidad de accesibilidad
-- [ ] **ButtonGroup / SegmentedControl** (Molécula · B) — grupo de opciones
-- [ ] **NumberStepper** (Molécula · B) — input numérico con +/-
-- [ ] **Rating** (Molécula · B) — valoraciones
-- [ ] **CommandPalette** (Organismo · B) — encaja con Terminal y Editor
-- [ ] **Wizard / Steps** (Organismo · B) — flujos de varios pasos
+- [x] **Divider** (Átomo · B) — separadores
+- [x] **Kbd** (Átomo · B) — atajos en Terminal, Editor y Presenter
+- [x] **VisuallyHidden** (Átomo · B) — utilidad de accesibilidad
+- [x] **ButtonGroup / SegmentedControl** (Molécula · B) — grupo de opciones
+- [x] **NumberStepper** (Molécula · B) — input numérico con +/-
+- [x] **Rating** (Molécula · B) — valoraciones
+- [x] **CommandPalette** (Organismo · B) — encaja con Terminal y Editor
+- [x] **Wizard / Steps** (Organismo · B) — flujos de varios pasos

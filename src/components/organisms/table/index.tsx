@@ -1,8 +1,11 @@
 import { Component, type ChangeEvent, type ReactNode } from "react";
 import Cell from "./components/cell";
-import Button from "../../atoms/button";
+import Pagination from "../../molecules/pagination";
+import Select from "../../molecules/select";
 
 import "./styles.css";
+
+const PAGE_SIZE_OPTIONS = [5, 10, 20].map((n) => ({ value: String(n), label: String(n) }));
 
 /** A table row: its values are rendered in order, one cell each */
 export type TableRow = Record<string, ReactNode>;
@@ -38,31 +41,12 @@ class Table extends Component<TableProps, TableState> {
     this.renderHeader = this.renderHeader.bind(this);
     this.renderBody = this.renderBody.bind(this);
     this.renderFooter = this.renderFooter.bind(this);
-    this.nextPage = this.nextPage.bind(this);
-    this.prevPage = this.prevPage.bind(this);
+    this.pageChange = this.pageChange.bind(this);
     this.pageSizeChange = this.pageSizeChange.bind(this);
   }
 
-  nextPage() {
-    const { rows } = this.props;
-    const { page, pageSize } = this.state;
-
-    const numPages = Math.ceil(rows.length / pageSize);
-    if (page + 1 < numPages) {
-      this.setState({
-        page: this.state.page + 1
-      });
-    }
-  }
-
-  prevPage() {
-    const { page } = this.state;
-
-    if (page > 0) {
-      this.setState({
-        page: this.state.page - 1
-      });
-    }
+  pageChange(page: number) {
+    this.setState({ page: page - 1 });
   }
 
   pageSizeChange(event: ChangeEvent<HTMLSelectElement>) {
@@ -130,29 +114,14 @@ class Table extends Component<TableProps, TableState> {
             <div className="ds-table__pagination">
               <label className="ds-table__page-size">
                 Rows
-                <select value={pageSize} onChange={this.pageSizeChange}>
-                  <option value={5}>5</option>
-                  <option value={10}>10</option>
-                  <option value={20}>20</option>
-                </select>
+                <Select size="sm" value={String(pageSize)} onChange={this.pageSizeChange} options={PAGE_SIZE_OPTIONS} />
               </label>
-              <span className="ds-table__page-info">
-                Page {page + 1} of {numPages}
-              </span>
-              <span className="ds-table__page-nav">
-                <Button size="sm" iconOnly aria-label="Previous page" disabled={page === 0} onClick={() => this.prevPage()}>
-                  {"‹"}
-                </Button>
-                <Button
-                  size="sm"
-                  iconOnly
-                  aria-label="Next page"
-                  disabled={page + 1 >= numPages}
-                  onClick={() => this.nextPage()}
-                >
-                  {"›"}
-                </Button>
-              </span>
+              <Pagination
+                className="ds-table__page-nav"
+                page={Math.min(page + 1, numPages)}
+                pageCount={numPages}
+                onChange={this.pageChange}
+              />
             </div>
           </td>
         </tr>

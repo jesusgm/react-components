@@ -184,6 +184,7 @@ export const zIndices: TokenEntry[] = [
   ["--z-sticky", "Sticky headers"],
   ["--z-overlay", "Overlay backdrops"],
   ["--z-modal", "Dialogs"],
+  ["--z-popover", "Popovers, tooltips and menus (above dialogs)"],
   ["--z-toast", "Notifications"],
 ];
 

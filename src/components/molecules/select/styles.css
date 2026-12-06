@@ -1,0 +1,102 @@
+.ds-select {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-md);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.ds-select__field {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 calc(var(--control-padding-x-md) + var(--icon-size-sm) + var(--space-2)) 0 var(--control-padding-x-md);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  line-height: var(--line-height-tight);
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-select__field:hover:not(:disabled) {
+  border-color: var(--color-text-subtle);
+}
+
+.ds-select__field:focus-visible {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-select__field:invalid,
+.ds-select__field option[value=""] {
+  color: var(--color-text-subtle);
+}
+
+.ds-select__field option {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.ds-select__chevron {
+  position: absolute;
+  right: var(--control-padding-x-md);
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+/* Sizes */
+.ds-select--sm {
+  height: var(--control-height-sm);
+  font-size: var(--font-size-xs);
+}
+.ds-select--sm .ds-select__field {
+  padding: 0 calc(var(--control-padding-x-sm) + var(--icon-size-sm) + var(--space-1)) 0 var(--control-padding-x-sm);
+}
+.ds-select--sm .ds-select__chevron {
+  right: var(--control-padding-x-sm);
+}
+
+.ds-select--lg {
+  height: var(--control-height-lg);
+  font-size: var(--font-size-md);
+}
+.ds-select--lg .ds-select__field {
+  padding: 0 calc(var(--control-padding-x-lg) + var(--icon-size-sm) + var(--space-2)) 0 var(--control-padding-x-lg);
+}
+.ds-select--lg .ds-select__chevron {
+  right: var(--control-padding-x-lg);
+}
+
+/* Multiple: a list box, no fixed height or chevron */
+.ds-select--multiple {
+  height: auto;
+}
+.ds-select--multiple .ds-select__field {
+  padding: var(--space-1);
+}
+
+.ds-select--full {
+  display: flex;
+  width: 100%;
+}
+
+.ds-select--invalid .ds-select__field,
+.ds-select--invalid .ds-select__field:hover:not(:disabled) {
+  border-color: var(--color-danger);
+}
+
+.ds-select--disabled {
+  color: var(--color-text-disabled);
+}
+.ds-select--disabled .ds-select__field {
+  background: var(--color-bg-subtle);
+  cursor: not-allowed;
+}

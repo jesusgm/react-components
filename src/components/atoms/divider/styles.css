@@ -1,0 +1,56 @@
+.ds-divider {
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+  background: var(--color-border);
+}
+
+.ds-divider--horizontal {
+  width: 100%;
+  height: 1px;
+}
+
+.ds-divider--vertical {
+  width: 1px;
+  height: auto;
+  min-height: 1em;
+  align-self: stretch;
+}
+
+/* With label */
+.ds-divider--labelled {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: auto;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+}
+
+.ds-divider--labelled::before,
+.ds-divider--labelled::after {
+  content: "";
+  flex: 1;
+  background: var(--color-border);
+}
+
+.ds-divider--labelled.ds-divider--horizontal::before,
+.ds-divider--labelled.ds-divider--horizontal::after {
+  height: 1px;
+}
+
+.ds-divider--labelled.ds-divider--vertical {
+  flex-direction: column;
+  width: auto;
+}
+
+.ds-divider--labelled.ds-divider--vertical::before,
+.ds-divider--labelled.ds-divider--vertical::after {
+  width: 1px;
+}
+
+.ds-divider__label {
+  white-space: nowrap;
+}

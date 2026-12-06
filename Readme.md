@@ -52,9 +52,54 @@ Dark theme: `document.documentElement.dataset.theme = "dark"`. If you only want 
 | `/virtualized-list` | VirtualizedList, SlowList | `react-window` |
 | `/editor` | Editor | `ckeditor5`, `@ckeditor/ckeditor5-react` |
 | `/presenter` | Presenter | — |
-| `/slider` | Slider | `@fortawesome/react-fontawesome`, `@fortawesome/fontawesome-svg-core`, `@fortawesome/free-solid-svg-icons` |
+| `/slider` | Slider | — |
 | `/table` | Table | — |
 | `/terminal` | Terminal | — |
+| `/spinner` | Spinner | — |
+| `/badge` | Badge | — |
+| `/avatar` | Avatar | — |
+| `/link` | Link | — |
+| `/typography` | Text, Heading | — |
+| `/skeleton` | Skeleton | — |
+| `/progress-bar` | ProgressBar | — |
+| `/divider` | Divider | — |
+| `/header` | Header | — |
+| `/sidebar` | Sidebar | — |
+| `/wizard` | Wizard | — |
+| `/tabs` | Tabs | — |
+| `/pagination` | Pagination | — |
+| `/card` | Card, CardHeader, CardBody, CardFooter, CardMedia | — |
+| `/breadcrumb` | Breadcrumb | — |
+| `/accordion` | Accordion | — |
+| `/empty-state` | EmptyState | — |
+| `/alert` | Alert | — |
+| `/label` | Label | — |
+| `/text-input` | TextInput | — |
+| `/textarea` | Textarea | — |
+| `/checkbox` | Checkbox | — |
+| `/radio` | Radio, RadioGroup | — |
+| `/switch` | Switch | — |
+| `/visually-hidden` | VisuallyHidden | — |
+| `/kbd` | Kbd | — |
+| `/popover` | Popover | — |
+| `/tooltip` | Tooltip | — |
+| `/dropdown-menu` | DropdownMenu | — |
+| `/modal` | Modal | — |
+| `/drawer` | Drawer | — |
+| `/toast` | ToastProvider, Toast, useToast | — |
+| `/portal` | Portal | — |
+| `/theme-provider` | ThemeProvider, useTheme | — |
+| `/hooks` | useControllableState, useClickOutside, useFocusTrap | — |
+| `/form-field` | FormField | — |
+| `/select` | Select | — |
+| `/search-input` | SearchInput | — |
+| `/number-stepper` | NumberStepper | — |
+| `/segmented-control` | SegmentedControl, ButtonGroup | — |
+| `/rating` | Rating | — |
+| `/form` | Form, useForm, Field, FormActions | — |
+| `/combobox` | Combobox | — |
+| `/date-picker` | DatePicker, Calendar | — |
+| `/command-palette` | CommandPalette | — |
 
 ### Requirements for the consuming project
 
@@ -64,7 +109,7 @@ Dark theme: `document.documentElement.dataset.theme = "dark"`. If you only want 
 
 ## Changes from the JS version (breaking changes)
 
-- **Slider** no longer ships with bundled images: it takes the required prop `images: string[]`.
+- **Slider** no longer ships with bundled images: it takes the required prop `images` (URLs or `{ src, alt }` objects). It is now a function component built on `Button`, no longer needs Font Awesome, follows the WAI-ARIA carousel pattern (keyboard, swipe, pause button when `autoSlideSeconds` is set) and its arrow labels are "Previous slide" / "Next slide".
 - **FileInput** no longer returns `lastModifiedDate` for each file (it is not standard); use `lastModified`.
 - **Icon** with `font="bootstrap"` is rendered with the Bootstrap Icons font (`<i class="bi bi-…">`) instead of an SVG `<img>`, so it inherits the text color. With `font="la"` it now really uses the Line Awesome font (it used to be rendered with Font Awesome).
 - `prop-types` has been removed: TypeScript validates the props.
@@ -98,6 +143,7 @@ To add a public component: create its folder with `index.tsx`, and add it to `sr
 | `npm run build:demo` | Demo app build in `demo-dist/` |
 | `npm run typecheck` | Type checking |
 | `npm test` | Tests with Vitest |
+| `npm run test:keyboard` | Keyboard checks in headless Chrome against the built Storybook (run `npm run storybook:build` first) |
 | `npm run lint:pkg` | Validates the published `package.json` with publint |
 | `npm run storybook:dev` | Local Storybook (port 6006) |
 | `npm run storybook:build` | Static Storybook build in `storybook-static/` |
