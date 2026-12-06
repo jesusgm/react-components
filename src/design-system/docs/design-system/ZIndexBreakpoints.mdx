@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ZIndexTable, BreakpointTable } from "../blocks";
+import { zIndices, breakpoints } from "../../tokens";
+
+<Meta title="Design System/Z-index & Breakpoints" />
+
+# Z-index & Breakpoints
+
+## Capas (z-index)
+
+Usa siempre estos niveles: así se evitan las guerras de `z-index: 99999`.
+
+<ZIndexTable tokens={zIndices} />
+
+## Breakpoints
+
+Las variables CSS no se pueden usar dentro de `@media`, así que los breakpoints se documentan aquí y se exportan
+en JS (`import { breakpoints } from "src/design-system/tokens"`). Diseña *mobile first* con `min-width`.
+
+<BreakpointTable breakpoints={breakpoints} />
+
+```css
+.ds-grid { grid-template-columns: 1fr; }
+
+@media (min-width: 768px) {
+  .ds-grid { grid-template-columns: repeat(2, 1fr); }
+}
+```

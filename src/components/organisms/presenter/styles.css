@@ -1,0 +1,75 @@
+.ds-presenter {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  perspective: 500px;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-subtle);
+}
+
+.ds-presenter__slide {
+  --slide-rotation: 90;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  padding: var(--space-8);
+  transform: rotateY(calc(var(--slide-rotation) * 1deg));
+  transform-origin: right;
+  opacity: 0;
+  transition: transform var(--duration-slower) var(--easing-standard),
+    opacity var(--duration-slower) var(--easing-standard);
+  backface-visibility: hidden;
+}
+
+.ds-presenter__slide h1 {
+  color: inherit;
+}
+
+.ds-presenter__slide p {
+  font-size: var(--font-size-lg);
+  opacity: 0.85;
+}
+
+.ds-presenter__slide--viewed {
+  transform-origin: left;
+  --slide-rotation: 90;
+}
+
+.ds-presenter__slide--pending {
+  transform-origin: right;
+  --slide-rotation: -90;
+}
+
+.ds-presenter__slide--active {
+  --slide-rotation: 0;
+  opacity: 1;
+}
+
+.ds-presenter__changer {
+  position: absolute;
+  top: 0;
+  z-index: var(--z-raised);
+  width: 30%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ds-presenter__changer--prev { left: 0; }
+.ds-presenter__changer--next { right: 0; }
+
+.ds-presenter__progress {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-raised);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-overlay);
+  color: var(--color-text-on-overlay);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-mono);
+}

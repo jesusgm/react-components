@@ -1,0 +1,27 @@
+.ds-virtual-list {
+  overflow: auto;
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.ds-virtual-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--control-height-md);
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-bottom: var(--border-width-1) solid var(--color-border);
+  font-size: var(--font-size-sm);
+}
+
+.ds-virtual-list__index {
+  min-width: var(--space-16);
+  font-family: var(--font-mono);
+  color: var(--color-text-subtle);
+}
+
+.ds-virtual-list__value {
+  flex: 1;
+}

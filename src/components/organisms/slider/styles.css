@@ -1,0 +1,95 @@
+.ds-slider {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-sunken);
+}
+
+.ds-slider__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--duration-slower) var(--easing-out);
+}
+
+.ds-slider__slide {
+  display: inline-block;
+  width: 100%;
+}
+
+.ds-slider__controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ds-slider__controls > * {
+  pointer-events: auto;
+}
+
+/* Arrows */
+.ds-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-md);
+  height: var(--control-height-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-slider__arrow:hover {
+  background: var(--color-neutral);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.ds-slider__arrow--prev { left: var(--space-3); }
+.ds-slider__arrow--next { right: var(--space-3); }
+
+/* Dots */
+.ds-slider__dots {
+  position: absolute;
+  bottom: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-overlay);
+}
+
+.ds-slider__dot {
+  width: var(--space-3);
+  height: var(--space-3);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-text-on-overlay);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.ds-slider__dot:hover {
+  opacity: 0.8;
+}
+
+.ds-slider__dot--active {
+  opacity: 1;
+  transform: scale(1.2);
+}

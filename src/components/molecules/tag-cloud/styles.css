@@ -1,0 +1,29 @@
+.ds-tag-cloud {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
+}
+
+/* Every tag is anchored at the center and moved to its spiral position with transform. */
+.ds-tag-cloud__tag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  white-space: nowrap;
+  line-height: var(--line-height-tight);
+  will-change: transform;
+  transition:
+    transform 1.4s var(--easing-standard),
+    color var(--duration-slower) var(--easing-standard),
+    opacity var(--duration-slow) var(--easing-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-tag-cloud__tag {
+    transition: none;
+  }
+}

@@ -1,0 +1,23 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { DurationSamples, EasingSamples } from "../blocks";
+import { durations, easings } from "../../tokens";
+
+<Meta title="Design System/Motion" />
+
+# Motion
+
+Las animaciones deben ser cortas y con propósito. Con `prefers-reduced-motion: reduce` las duraciones pasan a `0ms`.
+
+```css
+.ds-button {
+  transition: background-color var(--duration-fast) var(--easing-standard);
+}
+```
+
+## Duraciones
+
+<DurationSamples tokens={durations} />
+
+## Curvas
+
+<EasingSamples tokens={easings} />

@@ -1,0 +1,17 @@
+/*
+ * The syntax colors come from the railscasts theme (railscasts.css), a dark theme that is kept
+ * intentionally in both light and dark mode. Layout, type and shape use design tokens.
+ */
+.ds-code {
+  margin: 0 0 var(--space-4);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.ds-code .hljs {
+  padding: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}

@@ -1,0 +1,298 @@
+/*
+ * Design tokens
+ * =============
+ * Two layers:
+ *   1. Primitive tokens  -> raw values (palette, scales). Never used directly by components.
+ *   2. Semantic tokens   -> intent-based aliases (bg, text, primary...). Components use ONLY these
+ *                           (plus the non-color scales: space, radius, font, shadow, motion...).
+ * Dark theme: semantic tokens are redefined under [data-theme="dark"].
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* 1. PRIMITIVES · Color                                               */
+  /* ------------------------------------------------------------------ */
+
+  /* Brand · Indigo */
+  --indigo-50: #eef2ff;
+  --indigo-100: #e0e7ff;
+  --indigo-200: #c7d2fe;
+  --indigo-300: #a5b4fc;
+  --indigo-400: #818cf8;
+  --indigo-500: #6366f1;
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
+  --indigo-800: #3730a3;
+  --indigo-900: #312e81;
+
+  /* Neutral · Gray */
+  --gray-0: #ffffff;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1e293b;
+  --gray-900: #0f172a;
+  --gray-1000: #020617;
+
+  /* Status · Green (success) */
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-300: #86efac;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-900: #14532d;
+
+  /* Status · Amber (warning) */
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-300: #fcd34d;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --amber-900: #78350f;
+
+  /* Status · Red (danger) */
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-300: #fca5a5;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-900: #7f1d1d;
+
+  /* Status · Sky (info) */
+  --sky-50: #f0f9ff;
+  --sky-100: #e0f2fe;
+  --sky-300: #7dd3fc;
+  --sky-500: #0ea5e9;
+  --sky-600: #0284c7;
+  --sky-700: #0369a1;
+  --sky-900: #0c4a6e;
+
+  /* ------------------------------------------------------------------ */
+  /* SCALES (theme independent, used directly by components)            */
+  /* ------------------------------------------------------------------ */
+
+  /* Spacing · 4px base grid */
+  --space-0: 0;
+  --space-px: 1px;
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.25rem; /* 20px */
+  --space-6: 1.5rem; /* 24px */
+  --space-8: 2rem; /* 32px */
+  --space-10: 2.5rem; /* 40px */
+  --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+
+  /* Typography · Families */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
+  /* Typography · Sizes */
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-md: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem; /* 20px */
+  --font-size-2xl: 1.5rem; /* 24px */
+  --font-size-3xl: 1.875rem; /* 30px */
+  --font-size-4xl: 2.25rem; /* 36px */
+
+  /* Typography · Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Typography · Line heights */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Radius */
+  --radius-none: 0;
+  --radius-sm: 0.125rem; /* 2px */
+  --radius-md: 0.25rem; /* 4px */
+  --radius-lg: 0.5rem; /* 8px */
+  --radius-xl: 0.75rem; /* 12px */
+  --radius-full: 9999px;
+
+  /* Border widths */
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+
+  /* Sizing · Controls (buttons, inputs, selects) */
+  --control-height-sm: 2rem; /* 32px */
+  --control-height-md: 2.5rem; /* 40px */
+  --control-height-lg: 3rem; /* 48px */
+  --control-padding-x-sm: var(--space-3);
+  --control-padding-x-md: var(--space-4);
+  --control-padding-x-lg: var(--space-5);
+
+  /* Sizing · Icons */
+  --icon-size-sm: 1rem; /* 16px */
+  --icon-size-md: 1.25rem; /* 20px */
+  --icon-size-lg: 1.5rem; /* 24px */
+  --icon-size-xl: 3rem; /* 48px */
+
+  /* Layout */
+  --container-max-width: 1024px;
+
+  /* Elevation · z-index */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+
+  /* Motion */
+  --duration-instant: 0ms;
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --easing-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* -------------------------------------------------------------------- */
+/* 2. SEMANTIC · Light theme (default)                                   */
+/* [data-theme="light"] lets a subtree force the light theme.            */
+/* -------------------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Backgrounds & surfaces */
+  --color-bg: var(--gray-0);
+  --color-bg-subtle: var(--gray-50);
+  --color-surface: var(--gray-0);
+  --color-surface-raised: var(--gray-0);
+  --color-surface-sunken: var(--gray-100);
+  --color-overlay: rgb(15 23 42 / 0.5);
+
+  /* Text */
+  --color-text: var(--gray-900);
+  --color-text-muted: var(--gray-600);
+  --color-text-subtle: var(--gray-500);
+  --color-text-inverse: var(--gray-0);
+  --color-text-on-primary: var(--gray-0);
+  --color-text-on-overlay: var(--gray-0);
+  --color-text-disabled: var(--gray-400);
+
+  /* Borders */
+  --color-border: var(--gray-200);
+  --color-border-strong: var(--gray-400);
+  --color-focus-ring: var(--indigo-500);
+
+  /* Primary (brand) */
+  --color-primary: var(--indigo-600);
+  --color-primary-hover: var(--indigo-700);
+  --color-primary-active: var(--indigo-800);
+  --color-primary-subtle: var(--indigo-50);
+  --color-primary-text: var(--indigo-700);
+
+  /* Neutral interactive (secondary buttons, hovers) */
+  --color-neutral: var(--gray-100);
+  --color-neutral-hover: var(--gray-200);
+  --color-neutral-active: var(--gray-300);
+
+  /* Status */
+  --color-success: var(--green-600);
+  --color-success-subtle: var(--green-50);
+  --color-success-text: var(--green-700);
+  --color-warning: var(--amber-500);
+  --color-warning-subtle: var(--amber-50);
+  --color-warning-text: var(--amber-700);
+  --color-danger: var(--red-600);
+  --color-danger-hover: var(--red-700);
+  --color-danger-subtle: var(--red-50);
+  --color-danger-text: var(--red-700);
+  --color-info: var(--sky-600);
+  --color-info-subtle: var(--sky-50);
+  --color-info-text: var(--sky-700);
+
+  /* Shadows (theme dependent) */
+  --shadow-sm: 0 1px 2px 0 rgb(15 23 42 / 0.06);
+  --shadow-md: 0 4px 6px -1px rgb(15 23 42 / 0.1), 0 2px 4px -2px rgb(15 23 42 / 0.06);
+  --shadow-lg: 0 10px 15px -3px rgb(15 23 42 / 0.1), 0 4px 6px -4px rgb(15 23 42 / 0.08);
+  --shadow-xl: 0 20px 25px -5px rgb(15 23 42 / 0.12), 0 8px 10px -6px rgb(15 23 42 / 0.08);
+}
+
+/* -------------------------------------------------------------------- */
+/* 2. SEMANTIC · Dark theme                                              */
+/* -------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: var(--gray-1000);
+  --color-bg-subtle: var(--gray-900);
+  --color-surface: var(--gray-900);
+  --color-surface-raised: var(--gray-800);
+  --color-surface-sunken: var(--gray-1000);
+  --color-overlay: rgb(0 0 0 / 0.6);
+
+  --color-text: var(--gray-50);
+  --color-text-muted: var(--gray-400);
+  --color-text-subtle: var(--gray-500);
+  --color-text-inverse: var(--gray-900);
+  --color-text-on-primary: var(--gray-0);
+  --color-text-on-overlay: var(--gray-0);
+  --color-text-disabled: var(--gray-600);
+
+  --color-border: var(--gray-700);
+  --color-border-strong: var(--gray-500);
+  --color-focus-ring: var(--indigo-400);
+
+  --color-primary: var(--indigo-500);
+  --color-primary-hover: var(--indigo-400);
+  --color-primary-active: var(--indigo-300);
+  --color-primary-subtle: rgb(99 102 241 / 0.16);
+  --color-primary-text: var(--indigo-300);
+
+  --color-neutral: var(--gray-800);
+  --color-neutral-hover: var(--gray-700);
+  --color-neutral-active: var(--gray-600);
+
+  --color-success: var(--green-500);
+  --color-success-subtle: rgb(34 197 94 / 0.14);
+  --color-success-text: var(--green-300);
+  --color-warning: var(--amber-500);
+  --color-warning-subtle: rgb(245 158 11 / 0.14);
+  --color-warning-text: var(--amber-300);
+  --color-danger: var(--red-500);
+  --color-danger-hover: var(--red-600);
+  --color-danger-subtle: rgb(239 68 68 / 0.14);
+  --color-danger-text: var(--red-300);
+  --color-info: var(--sky-500);
+  --color-info-subtle: rgb(14 165 233 / 0.14);
+  --color-info-text: var(--sky-300);
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.55), 0 8px 10px -6px rgb(0 0 0 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+  }
+}

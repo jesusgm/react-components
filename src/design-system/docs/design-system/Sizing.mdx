@@ -1,0 +1,14 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { SizeSamples } from "../blocks";
+import { controlSizes } from "../../tokens";
+
+<Meta title="Design System/Sizing" />
+
+# Sizing
+
+Alturas de controles (botones, inputs, selects) e iconos. Que todos los controles compartan altura permite
+alinearlos en una misma fila.
+
+<SizeSamples tokens={controlSizes} />
+
+El padding horizontal de cada tamaño de control es `--control-padding-x-sm|md|lg`.

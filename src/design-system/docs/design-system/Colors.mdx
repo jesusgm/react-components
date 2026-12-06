@@ -1,0 +1,21 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ColorPalette, SemanticColors } from "../blocks";
+import { palettes, semanticColors } from "../../tokens";
+
+<Meta title="Design System/Colors" />
+
+# Colors
+
+## Colores semánticos
+
+Son los **únicos colores que deben usar los componentes**. Cada uno describe una intención y tiene un valor
+para el tema claro y otro para el oscuro. Haz clic en un token para copiar `var(--token)`.
+
+<SemanticColors groups={semanticColors} />
+
+## Paleta primitiva
+
+Valores en bruto a partir de los que se definen los semánticos. El primario es **Indigo 600** (`#4f46e5`).
+No los uses directamente en los componentes.
+
+<ColorPalette palettes={palettes} />

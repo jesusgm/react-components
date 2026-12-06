@@ -1,0 +1,20 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { SpacingScale } from "../blocks";
+import { spacing } from "../../tokens";
+
+<Meta title="Design System/Spacing" />
+
+# Spacing
+
+Escala de **4 px**. Úsala en `padding`, `margin` y `gap`. Si un diseño pide un valor que no está, redondea
+al paso más cercano antes de crear uno nuevo.
+
+<SpacingScale tokens={spacing} />
+
+```css
+.ds-card {
+  padding: var(--space-6);
+  display: flex;
+  gap: var(--space-2);
+}
+```

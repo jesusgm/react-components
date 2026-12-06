@@ -1,0 +1,41 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { TokenShowcase } from "../blocks";
+
+<Meta title="Design System/Overview" />
+
+# Design System
+
+El sistema de diseño reúne las **decisiones visuales** compartidas por todos los componentes. Están
+definidas como variables CSS (*design tokens*) en `src/design-system/tokens.css`, que es la **única fuente de verdad**.
+Los valores de estas páginas se leen en vivo del CSS, así que siempre están al día.
+
+<TokenShowcase />
+
+## Capas de tokens
+
+| Capa | Ejemplo | ¿Se usa en componentes? |
+| --- | --- | --- |
+| **Primitivos de color** | `--indigo-600`, `--gray-200` | ❌ No, solo para definir los semánticos |
+| **Semánticos de color** | `--color-primary`, `--color-border` | ✅ Sí, y cambian con el tema |
+| **Escalas** | `--space-4`, `--radius-md`, `--font-size-sm`, `--shadow-md` | ✅ Sí |
+| **Tokens de componente** | `--terminal-bg` | Solo dentro de su propio componente |
+
+## Catálogo
+
+- [Colors](?path=/docs/design-system-colors--docs): paleta primitiva y colores semánticos (claro/oscuro)
+- [Typography](?path=/docs/design-system-typography--docs): familias, tamaños, pesos e interlineado
+- [Spacing](?path=/docs/design-system-spacing--docs): escala de 4 px
+- [Radius & Borders](?path=/docs/design-system-radius-borders--docs)
+- [Shadows](?path=/docs/design-system-shadows--docs): niveles de elevación
+- [Sizing](?path=/docs/design-system-sizing--docs): alturas de controles e iconos
+- [Motion](?path=/docs/design-system-motion--docs): duraciones y curvas
+- [Z-index & Breakpoints](?path=/docs/design-system-z-index-breakpoints--docs)
+
+## Principios
+
+1. **Nada de valores mágicos.** Si falta un valor, se añade un token, no se escribe a mano.
+2. **Semántica antes que paleta.** `--color-danger` y no `--red-600`: así el tema oscuro funciona solo.
+3. **Escala de 4 px.** Espacios y tamaños son múltiplos de 4 para mantener el ritmo visual.
+4. **Accesibilidad.** Los pares texto/fondo semánticos cumplen el contraste WCAG AA, y el foco de teclado
+   siempre es visible (`--color-focus-ring`).
+5. **Movimiento con respeto.** Con `prefers-reduced-motion` las duraciones pasan a 0.
