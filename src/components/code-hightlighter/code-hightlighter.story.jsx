@@ -1,7 +1,7 @@
 import React from "react";
 import CodeHghtr from "./index";
 
-export default { title: "Code Hightlighter" };
+export default { title: "Atoms/Code Highlighter" };
 
 const javascriptcontent = `
   let three = 1 + 2; // This is a comment

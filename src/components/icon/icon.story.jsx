@@ -1,7 +1,7 @@
 import React from "react";
 import Icon from "./index";
 
-export default { title: "Icons" };
+export default { title: "Atoms/Icon" };
 
 export const FontAwesome = () => (
   <div>

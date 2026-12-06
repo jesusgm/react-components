@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Terminal from "./index";
 
 export default {
-  title: "Terminal",
+  title: "Organisms/Terminal",
 };
 
 export const TerminalExample = () => {

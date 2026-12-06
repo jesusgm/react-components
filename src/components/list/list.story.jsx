@@ -2,7 +2,7 @@ import React from "react";
 import List from "./index";
 
 export default {
-  title: "Lista"
+  title: "Molecules/List"
 };
 
 export const Lista = () => (

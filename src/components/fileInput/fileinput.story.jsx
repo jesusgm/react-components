@@ -1,7 +1,7 @@
 import React from "react";
 import InputFile from "./index";
 
-export default { title: "File input" };
+export default { title: "Molecules/File Input" };
 
 export const FileInput = () => (
   <div>

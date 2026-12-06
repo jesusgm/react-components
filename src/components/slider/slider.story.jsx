@@ -2,7 +2,7 @@ import React from "react";
 import Slider from "./index";
 
 export default {
-  title: "Slider"
+  title: "Organisms/Slider"
 };
 
 export const Slideshow = () => (

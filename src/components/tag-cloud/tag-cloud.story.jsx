@@ -3,7 +3,7 @@ import TagCloud from "./index";
 import Code from "../code-hightlighter/";
 
 export default {
-  title: "TagCloud"
+  title: "Molecules/Tag Cloud"
 };
 
 const imports = `

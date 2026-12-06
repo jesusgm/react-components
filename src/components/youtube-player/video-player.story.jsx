@@ -1,7 +1,7 @@
 import React from "react";
 import VideoPlayer from "./index";
 
-export default { title: "VideoPlayer" };
+export default { title: "Atoms/Video Player" };
 
 export const YouTube = () => (
   <div>
@@ -10,7 +10,7 @@ export const YouTube = () => (
   </div>
 );
 
-export const LineAwesome = () => (
+export const Vimeo = () => (
   <div>
     <h3>Vimeo</h3>
     <VideoPlayer src="https://vimeo.com/155035278" />

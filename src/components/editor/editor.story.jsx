@@ -3,7 +3,7 @@ import Editor from "./index";
 import Code from "../code-hightlighter/";
 
 export default {
-  title: "Editor"
+  title: "Organisms/Editor"
 };
 
 const imports = `    

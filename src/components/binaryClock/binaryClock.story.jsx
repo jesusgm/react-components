@@ -1,7 +1,7 @@
 import React from "react";
 import BinaryClock from "./index";
 
-export default { title: "Binary clock" };
+export default { title: "Molecules/Binary Clock" };
 
 export const binaryClock = () => (
   <div>

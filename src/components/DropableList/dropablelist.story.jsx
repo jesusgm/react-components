@@ -1,7 +1,7 @@
 import React from "react";
 import DropableLst, { Draggable } from "./index";
 
-export default { title: "Dropable List" };
+export default { title: "Molecules/Dropable List" };
 
 const items = [
   { id: 1, name: "Item 1", type: "listitem" },

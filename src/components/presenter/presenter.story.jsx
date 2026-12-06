@@ -4,7 +4,7 @@ import Presenter from "./index";
 import slides from "./slides.json";
 
 export default {
-  title: "Presenter",
+  title: "Organisms/Presenter",
 };
 
 export const Slideshow = () => (
