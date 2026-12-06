@@ -1,0 +1,21 @@
+{
+  "components": {
+    "slider": {
+      "id": "slider",
+      "name": "Slider",
+      "path": "./src/components/slider/slider.story.jsx",
+      "import": "import Slider from './index';",
+      "stories": {
+        "slider--slideshow": {
+          "id": "slider--slideshow",
+          "name": "Slideshow",
+          "snippet": "const Slideshow = () => (\n  <div>\n    <h3>Image slider</h3>\n    <p>Creates a image slider width content of images folder</p>\n    <Slider arrows dots autoSlideSeconds={5} height={250} />\n  </div>\n);",
+          "template": [
+            "const Slideshow = () => (\n  <div>\n    <h3>Image slider</h3>\n    <p>Creates a image slider width content of images folder</p>\n    <Slider arrows dots autoSlideSeconds={5} height={250} />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

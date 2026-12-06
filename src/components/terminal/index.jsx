@@ -2,7 +2,13 @@ import React, { useState, useEffect } from "react";
 import "./styles.css";
 
 const Terminal = (props) => {
-  const { children, onCommand, username, host, path } = props;
+  const {
+    children,
+    onCommand,
+    username = "user",
+    host = window.location.hostname,
+    path = "~",
+  } = props;
   // const terminalRef = React.createRef();
   const id = `terminal-${Math.floor(Math.random() * 100)}`;
   const [history, setHistory] = useState([]);
@@ -83,12 +89,6 @@ const Terminal = (props) => {
       </div>
     </div>
   );
-};
-
-Terminal.defaultProps = {
-  host: window.location.hostname,
-  path: "~",
-  username: "user",
 };
 
 export default Terminal;

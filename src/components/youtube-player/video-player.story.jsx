@@ -6,7 +6,7 @@ export default { title: "VideoPlayer" };
 export const YouTube = () => (
   <div>
     <h3>YouTube</h3>
-    <VideoPlayer src="" />
+    <VideoPlayer src="https://www.youtube.com/embed/sOnqjkJTMaA" />
   </div>
 );
 

@@ -1,0 +1,139 @@
+{
+  "v": 1,
+  "components": {
+    "dropable-list": {
+      "id": "dropable-list",
+      "name": "DropableList",
+      "docgen": {
+        "$ref": "../services/core/docgen/dropable-list.json#/components/dropable-list"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dropable-list.json#/components/dropable-list"
+      }
+    },
+    "binary-clock": {
+      "id": "binary-clock",
+      "name": "Binaryclock",
+      "docgen": {
+        "$ref": "../services/core/docgen/binary-clock.json#/components/binary-clock"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/binary-clock.json#/components/binary-clock"
+      }
+    },
+    "code-hightlighter": {
+      "id": "code-hightlighter",
+      "name": "CodeHightlighter",
+      "docgen": {
+        "$ref": "../services/core/docgen/code-hightlighter.json#/components/code-hightlighter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/code-hightlighter.json#/components/code-hightlighter"
+      }
+    },
+    "editor": {
+      "id": "editor",
+      "name": "Editor",
+      "docgen": {
+        "$ref": "../services/core/docgen/editor.json#/components/editor"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/editor.json#/components/editor"
+      }
+    },
+    "file-input": {
+      "id": "file-input",
+      "name": "Fileinput",
+      "docgen": {
+        "$ref": "../services/core/docgen/file-input.json#/components/file-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/file-input.json#/components/file-input"
+      }
+    },
+    "icons": {
+      "id": "icons",
+      "name": "Icons",
+      "docgen": {
+        "$ref": "../services/core/docgen/icons.json#/components/icons"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/icons.json#/components/icons"
+      }
+    },
+    "lista": {
+      "id": "lista",
+      "name": "Lista",
+      "docgen": {
+        "$ref": "../services/core/docgen/lista.json#/components/lista"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/lista.json#/components/lista"
+      }
+    },
+    "presenter": {
+      "id": "presenter",
+      "name": "Presenter",
+      "docgen": {
+        "$ref": "../services/core/docgen/presenter.json#/components/presenter"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/presenter.json#/components/presenter"
+      }
+    },
+    "slider": {
+      "id": "slider",
+      "name": "Slider",
+      "docgen": {
+        "$ref": "../services/core/docgen/slider.json#/components/slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/slider.json#/components/slider"
+      }
+    },
+    "table": {
+      "id": "table",
+      "name": "Table",
+      "docgen": {
+        "$ref": "../services/core/docgen/table.json#/components/table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/table.json#/components/table"
+      }
+    },
+    "tagcloud": {
+      "id": "tagcloud",
+      "name": "TagCloud",
+      "docgen": {
+        "$ref": "../services/core/docgen/tagcloud.json#/components/tagcloud"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tagcloud.json#/components/tagcloud"
+      }
+    },
+    "terminal": {
+      "id": "terminal",
+      "name": "Terminal",
+      "docgen": {
+        "$ref": "../services/core/docgen/terminal.json#/components/terminal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/terminal.json#/components/terminal"
+      }
+    },
+    "videoplayer": {
+      "id": "videoplayer",
+      "name": "VideoPlayer",
+      "docgen": {
+        "$ref": "../services/core/docgen/videoplayer.json#/components/videoplayer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/videoplayer.json#/components/videoplayer"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

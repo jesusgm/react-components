@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import PropTypes from "prop-types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faFile, faXmark } from "@fortawesome/free-solid-svg-icons";
 import "./styles.css";
 
 const propTypes = {
@@ -125,7 +126,7 @@ class FileInput extends Component {
         <ul className="file-list">
           {fileList.map((file, i) => (
             <span className="file" key={file.name + i}>
-              <FontAwesomeIcon icon="file" className="icon" />
+              <FontAwesomeIcon icon={faFile} className="icon" />
               <span className="file-name">{file.name}</span>
               <span
                 className="close"
@@ -135,7 +136,7 @@ class FileInput extends Component {
                   }))
                 }
               >
-                <FontAwesomeIcon icon="times" />
+                <FontAwesomeIcon icon={faXmark} />
               </span>
             </span>
           ))}

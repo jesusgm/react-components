@@ -1,0 +1,17 @@
+{
+  "components": {
+    "lista": {
+      "id": "lista",
+      "path": "./src/components/list/list.story.jsx",
+      "name": "Lista",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "List",
+        "exportName": "default",
+        "filePath": "src/components/list/index.jsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

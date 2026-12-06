@@ -1,0 +1,17 @@
+{
+  "components": {
+    "terminal": {
+      "id": "terminal",
+      "path": "./src/components/terminal/termina.story.jsx",
+      "name": "Terminal",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Terminal",
+        "exportName": "default",
+        "filePath": "src/components/terminal/index.jsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

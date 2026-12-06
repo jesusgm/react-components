@@ -1,0 +1,14 @@
+{
+  "components": {
+    "file-input": {
+      "id": "file-input",
+      "path": "./src/components/fileInput/fileinput.story.jsx",
+      "name": "Fileinput",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/components/fileInput/fileinput.story.jsx: (4:0)\n> 4 | export default { title: \"File input\" };\n    | ^\n\n./src/components/fileInput/fileinput.story.jsx:\nimport React from \"react\";\nimport InputFile from \"./index\";\n\nexport default { title: \"File input\" };\n\nexport const FileInput = () => (\n  <div>\n    <h1>Input File</h1>\n    <InputFile name=\"file\" onChange={value => console.log(value)} />\n  </div>\n);\n"
+      }
+    }
+  }
+}

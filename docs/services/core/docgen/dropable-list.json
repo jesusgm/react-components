@@ -1,0 +1,14 @@
+{
+  "components": {
+    "dropable-list": {
+      "id": "dropable-list",
+      "path": "./src/components/DropableList/dropablelist.story.jsx",
+      "name": "DropableList",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/components/DropableList/dropablelist.story.jsx: (4:0)\n> 4 | export default { title: \"Dropable List\" };\n    | ^\n\n./src/components/DropableList/dropablelist.story.jsx:\nimport React from \"react\";\nimport DropableLst, { Draggable } from \"./index\";\n\nexport default { title: \"Dropable List\" };\n\nconst items = [\n  { id: 1, name: \"Item 1\", type: \"listitem\" },\n  { id: 2, name: \"Item 2\", type: \"listitem\" },\n  { id: 3, name: \"Item 3\", type: \"listitem\" },\n  { id: 4, name: \"Item 4\", type: \"listitem\" },\n  { id: 5, name: \"Item 5\", type: \"listitem\" }\n];\n\nexport const DropableList = () => (\n  <div>\n    <h2>Dropable list</h2>\n    <DropableLst types={[\"listitem\"]} value={[]}>\n      {items}\n    </DropableLst>\n    <hr />\n    <h3>Available items</h3>\n    {items.map(item => (\n      <Draggable\n        key={item.id}\n        type={item.type}\n        data={JSON.stringify({\n          name: item.name,\n          id: item.id\n        })}\n      >\n        {item.name}\n      </Draggable>\n    ))}\n  </div>\n);\n"
+      }
+    }
+  }
+}

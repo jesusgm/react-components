@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t;function n(){return(n=e((()=>{t=new URL(`bootstrap-icons-BdnF5xhl.svg`,import.meta.url).href})))()}n();export{t as default};

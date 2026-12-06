@@ -1,0 +1,14 @@
+{
+  "components": {
+    "binary-clock": {
+      "id": "binary-clock",
+      "path": "./src/components/binaryClock/binaryClock.story.jsx",
+      "name": "Binaryclock",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/components/binaryClock/binaryClock.story.jsx: (4:0)\n> 4 | export default { title: \"Binary clock\" };\n    | ^\n\n./src/components/binaryClock/binaryClock.story.jsx:\nimport React from \"react\";\nimport BinaryClock from \"./index\";\n\nexport default { title: \"Binary clock\" };\n\nexport const binaryClock = () => (\n  <div>\n    <h1>Reloj binario</h1>\n    <BinaryClock />\n  </div>\n);\n"
+      }
+    }
+  }
+}

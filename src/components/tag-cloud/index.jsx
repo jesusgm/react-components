@@ -1,6 +1,5 @@
-import React, { Component } from "react";
+import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
-import TagCloud from "react-tag-cloud";
 import randomColor from "randomcolor";
 import "./styles.css";
 
@@ -13,50 +12,57 @@ const propTypes = {
    *    percentage: number between 0 and 100
    *  }
    */
-  tags: PropTypes.arrayOf(PropTypes.object)
+  tags: PropTypes.arrayOf(PropTypes.object),
 };
 
-class MyTagCloud extends Component {
-  componentDidMount() {
-    setInterval(() => {
-      this.forceUpdate();
-    }, 5000);
+const shuffle = (array) => {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  render() {
-    const { tags } = this.props;
+  return copy;
+};
 
-    return (
-      <div className="tag-cloud-container">
-        <TagCloud
-          className="tag-cloud"
-          random={Math.random}
-          style={{
-            fontFamily: "sans-serif",
-            fontSize: 13,
-            color: () => randomColor(),
-            padding: 10,
-            width: "100%",
-            height: "500px"
-          }}
-        >
-          {tags.map(tag => (
-            <div
-              key={tag.id}
-              style={{
-                fontSize: tag.percentage / 4,
-                fontStyle: Math.random() > 0.8 ? "italic" : "normal",
-                fontWeight:
-                  tag.percentage > 90 && Math.random() < 0.5 ? "bold" : "normal"
-              }}
-              rotate={Math.random() > 0.99 ? -90 : 0}
-            >
-              {tag.name}
-            </div>
-          ))}
-        </TagCloud>
+const layout = (tags) =>
+  shuffle(tags).map((tag) => ({
+    ...tag,
+    color: randomColor(),
+    italic: Math.random() > 0.8,
+    bold: tag.percentage > 90 && Math.random() < 0.5,
+    rotate: Math.random() > 0.9 ? -90 : 0,
+  }));
+
+function MyTagCloud({ tags = [] }) {
+  const [items, setItems] = useState(() => layout(tags));
+
+  useEffect(() => {
+    setItems(layout(tags));
+    const interval = setInterval(() => setItems(layout(tags)), 5000);
+    return () => clearInterval(interval);
+  }, [tags]);
+
+  return (
+    <div className="tag-cloud-container">
+      <div className="tag-cloud">
+        {items.map((tag) => (
+          <span
+            key={tag.id}
+            className="tag-cloud__tag"
+            style={{
+              fontSize: Math.max(13, tag.percentage / 2),
+              color: tag.color,
+              fontStyle: tag.italic ? "italic" : "normal",
+              fontWeight: tag.bold ? "bold" : "normal",
+              transform: `rotate(${tag.rotate}deg)`,
+            }}
+          >
+            {tag.name}
+          </span>
+        ))}
       </div>
-    );
-  }
+    </div>
+  );
 }
 
 MyTagCloud.propTypes = propTypes;

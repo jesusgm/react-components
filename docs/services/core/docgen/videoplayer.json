@@ -1,0 +1,17 @@
+{
+  "components": {
+    "videoplayer": {
+      "id": "videoplayer",
+      "path": "./src/components/youtube-player/video-player.story.jsx",
+      "name": "VideoPlayer",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "VideoPlayer",
+        "exportName": "default",
+        "filePath": "src/components/youtube-player/index.jsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

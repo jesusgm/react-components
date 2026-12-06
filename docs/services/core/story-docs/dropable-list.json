@@ -1,0 +1,21 @@
+{
+  "components": {
+    "dropable-list": {
+      "id": "dropable-list",
+      "name": "DropableList",
+      "path": "./src/components/DropableList/dropablelist.story.jsx",
+      "import": "import DropableLst, { Draggable } from './index';",
+      "stories": {
+        "dropable-list--dropable-list": {
+          "id": "dropable-list--dropable-list",
+          "name": "Dropable List",
+          "snippet": "const DropableList = () => (\n  <div>\n    <h2>Dropable list</h2>\n    <DropableLst types={[\"listitem\"]} value={[]}>\n      {items}\n    </DropableLst>\n    <hr />\n    <h3>Available items</h3>\n    {items.map(item => (\n      <Draggable\n        key={item.id}\n        type={item.type}\n        data={JSON.stringify({\n          name: item.name,\n          id: item.id\n        })}\n      >\n        {item.name}\n      </Draggable>\n    ))}\n  </div>\n);",
+          "template": [
+            "const DropableList = () => (\n  <div>\n    <h2>Dropable list</h2>\n    <DropableLst types={[\"listitem\"]} value={[]}>\n      {items}\n    </DropableLst>\n    <hr />\n    <h3>Available items</h3>\n    {items.map(item => (\n      <Draggable\n        key={item.id}\n        type={item.type}\n        data={JSON.stringify({\n          name: item.name,\n          id: item.id\n        })}\n      >\n        {item.name}\n      </Draggable>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,18 +1,30 @@
-import React, { Component } from "react";
+import React, { useEffect, useRef } from "react";
 import PropTypes from "prop-types";
-import Highlight from "react-highlight.js";
+import hljs from "highlight.js";
 import "./railscasts.css";
 
 const propTypes = {
   lang: PropTypes.string,
-  children: PropTypes.string
+  children: PropTypes.string,
 };
 
-class CodeHightlighter extends Component {
-  render() {
-    const { children, lang } = this.props;
-    return <Highlight language={lang}>{children}</Highlight>;
-  }
+function CodeHightlighter({ children = "", lang }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.textContent = children;
+    delete el.dataset.highlighted;
+    el.className = lang && hljs.getLanguage(lang) ? `hljs language-${lang}` : "hljs";
+    hljs.highlightElement(el);
+  }, [children, lang]);
+
+  return (
+    <pre>
+      <code ref={ref} />
+    </pre>
+  );
 }
 
 CodeHightlighter.propTypes = propTypes;
