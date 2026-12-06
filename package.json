@@ -1,44 +1,211 @@
 {
-  "name": "react-components",
+  "name": "@jesusgm/react-components",
   "version": "0.1.0",
-  "private": true,
+  "description": "React component library with its own design system (tokens, light/dark theme), written in TypeScript.",
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "ui",
+    "typescript",
+    "storybook"
+  ],
+  "homepage": "https://jesusgm.github.io/react-components/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jesusgm/react-components.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jesusgm/react-components/issues"
+  },
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/components/index.d.ts",
+  "module": "./dist/components/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./button": {
+      "types": "./dist/components/atoms/button/index.d.ts",
+      "import": "./dist/components/atoms/button/index.js"
+    },
+    "./icon": {
+      "types": "./dist/components/atoms/icon/index.d.ts",
+      "import": "./dist/components/atoms/icon/index.js"
+    },
+    "./code-highlighter": {
+      "types": "./dist/components/atoms/code-highlighter/index.d.ts",
+      "import": "./dist/components/atoms/code-highlighter/index.js"
+    },
+    "./video-player": {
+      "types": "./dist/components/atoms/video-player/index.d.ts",
+      "import": "./dist/components/atoms/video-player/index.js"
+    },
+    "./binary-clock": {
+      "types": "./dist/components/molecules/binary-clock/index.d.ts",
+      "import": "./dist/components/molecules/binary-clock/index.js"
+    },
+    "./chart": {
+      "types": "./dist/components/molecules/chart/index.d.ts",
+      "import": "./dist/components/molecules/chart/index.js"
+    },
+    "./conflict-resolver": {
+      "types": "./dist/components/molecules/conflict-resolver/index.d.ts",
+      "import": "./dist/components/molecules/conflict-resolver/index.js"
+    },
+    "./dropable-list": {
+      "types": "./dist/components/molecules/dropable-list/index.d.ts",
+      "import": "./dist/components/molecules/dropable-list/index.js"
+    },
+    "./file-input": {
+      "types": "./dist/components/molecules/file-input/index.d.ts",
+      "import": "./dist/components/molecules/file-input/index.js"
+    },
+    "./list": {
+      "types": "./dist/components/molecules/list/index.d.ts",
+      "import": "./dist/components/molecules/list/index.js"
+    },
+    "./tag-cloud": {
+      "types": "./dist/components/molecules/tag-cloud/index.d.ts",
+      "import": "./dist/components/molecules/tag-cloud/index.js"
+    },
+    "./virtualized-list": {
+      "types": "./dist/components/molecules/virtualized-list/index.d.ts",
+      "import": "./dist/components/molecules/virtualized-list/index.js"
+    },
+    "./editor": {
+      "types": "./dist/components/organisms/editor/index.d.ts",
+      "import": "./dist/components/organisms/editor/index.js"
+    },
+    "./presenter": {
+      "types": "./dist/components/organisms/presenter/index.d.ts",
+      "import": "./dist/components/organisms/presenter/index.js"
+    },
+    "./slider": {
+      "types": "./dist/components/organisms/slider/index.d.ts",
+      "import": "./dist/components/organisms/slider/index.js"
+    },
+    "./table": {
+      "types": "./dist/components/organisms/table/index.d.ts",
+      "import": "./dist/components/organisms/table/index.js"
+    },
+    "./terminal": {
+      "types": "./dist/components/organisms/terminal/index.d.ts",
+      "import": "./dist/components/organisms/terminal/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/strip-dts-css.mjs dist && vite build -c vite.lib.config.ts",
+    "build:demo": "vite build --outDir demo-dist",
+    "preview": "vite preview --outDir demo-dist",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run",
+    "lint:pkg": "publint",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run lint:pkg",
     "storybook:dev": "storybook dev -p 6006",
     "storybook:build": "storybook build -o storybook-static",
     "doc:dev": "npm run storybook:dev",
     "doc:build": "npm run storybook:build"
   },
-  "dependencies": {
-    "@ckeditor/ckeditor5-react": "^12.0.0",
+  "peerDependencies": {
+    "@ckeditor/ckeditor5-react": ">=12.0.0",
+    "@fortawesome/fontawesome-free": "^5.15.4",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/react-fontawesome": "^3.5.0",
+    "bootstrap-icons": "^1.13.2",
     "chart.js": "^4.6.2",
-    "ckeditor5": "^49.2.0",
+    "ckeditor5": ">=49.0.0",
     "highlight.js": "^11.12.0",
-    "normalize.css": "^8.0.1",
-    "prop-types": "^15.8.1",
-    "react": "^19.3.1",
+    "line-awesome": "^2.1.0",
+    "react": "^18.0.0 || ^19.0.0",
     "react-chartjs-2": "^6.0.0",
-    "react-dom": "^19.3.1",
+    "react-dom": "^18.0.0 || ^19.0.0",
     "react-window": "^2.5.4"
   },
+  "peerDependenciesMeta": {
+    "@ckeditor/ckeditor5-react": {
+      "optional": true
+    },
+    "ckeditor5": {
+      "optional": true
+    },
+    "chart.js": {
+      "optional": true
+    },
+    "react-chartjs-2": {
+      "optional": true
+    },
+    "highlight.js": {
+      "optional": true
+    },
+    "react-window": {
+      "optional": true
+    },
+    "@fortawesome/fontawesome-svg-core": {
+      "optional": true
+    },
+    "@fortawesome/free-solid-svg-icons": {
+      "optional": true
+    },
+    "@fortawesome/react-fontawesome": {
+      "optional": true
+    },
+    "@fortawesome/fontawesome-free": {
+      "optional": true
+    },
+    "line-awesome": {
+      "optional": true
+    },
+    "bootstrap-icons": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@ckeditor/ckeditor5-react": ">=12.0.0",
+    "@fortawesome/fontawesome-free": "^5.15.4",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/react-fontawesome": "^3.5.0",
     "@storybook/addon-docs": "^11.0.2",
     "@storybook/react-vite": "^11.0.2",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "bootstrap-icons": "^1.13.2",
+    "chart.js": "^4.6.2",
+    "ckeditor5": ">=49.0.0",
+    "highlight.js": "^11.12.0",
     "jsdom": "^31.0.1",
+    "line-awesome": "^2.1.0",
+    "normalize.css": "^8.0.1",
+    "publint": "^0.3.25",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-chartjs-2": "^6.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0",
+    "react-window": "^2.5.4",
     "storybook": "^11.0.2",
     "typescript": "^6.0.3",
     "vite": "^8.4.1",
+    "vite-plugin-lib-inject-css": "^2.2.2",
     "vitest": "^5.1.2"
   }
 }

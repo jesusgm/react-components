@@ -6,17 +6,8 @@
   color: currentColor;
 }
 
-/* Bootstrap SVG icons are rendered as <img>: size them with the icon tokens. */
-.ds-icon--bootstrap img {
-  width: var(--icon-size-md);
-  height: var(--icon-size-md);
-}
-
-.ds-icon--bootstrap.ds-icon--sm img { width: var(--icon-size-sm); height: var(--icon-size-sm); }
-.ds-icon--bootstrap.ds-icon--lg img { width: var(--icon-size-lg); height: var(--icon-size-lg); }
-.ds-icon--bootstrap.ds-icon--xl img { width: var(--icon-size-xl); height: var(--icon-size-xl); }
-
-/* SVG <img> icons are black: invert them in the dark theme. */
-[data-theme="dark"] .ds-icon--bootstrap img {
-  filter: invert(1);
-}
+/* Bootstrap icons are a web font: size them with the icon tokens. */
+.ds-icon--bootstrap { font-size: var(--icon-size-md); }
+.ds-icon--bootstrap.ds-icon--sm { font-size: var(--icon-size-sm); }
+.ds-icon--bootstrap.ds-icon--lg { font-size: var(--icon-size-lg); }
+.ds-icon--bootstrap.ds-icon--xl { font-size: var(--icon-size-xl); }

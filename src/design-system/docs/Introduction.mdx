@@ -37,24 +37,31 @@ src/
 │   ├── tokens.css     ← variables CSS (primitivas + semánticas, tema claro/oscuro)
 │   ├── base.css       ← estilos base (body, títulos, foco…)
 │   ├── index.css      ← punto de entrada: normalize + tokens + base
-│   ├── tokens.js      ← catálogo de tokens para la documentación + breakpoints
+│   ├── tokens.ts      ← catálogo de tokens para la documentación + breakpoints
 │   └── docs/          ← estas páginas
 └── components/
     ├── atoms/
     ├── molecules/
     ├── organisms/
-    └── index.js       ← exporta todos los componentes
+    └── index.ts       ← exporta todos los componentes y sus tipos
 ```
 
 ---
 
 ## Cómo usar la librería
 
-Importa el CSS del sistema de diseño **una sola vez** en la raíz de la app y usa los componentes desde el barrel:
+Instala el paquete y las dependencias de los componentes que vayas a usar (ver el README):
 
-```jsx
-import "./design-system/index.css";
-import { Button, Table, Icon } from "./components";
+```bash
+npm install @jesusgm/react-components
+```
+
+Importa el CSS del sistema de diseño **una sola vez** en la raíz de la app e importa cada componente desde su
+propio punto de entrada (su CSS se carga solo):
+
+```tsx
+import "@jesusgm/react-components/styles.css";
+import Button from "@jesusgm/react-components/button";
 
 export default function App() {
   return <Button variant="primary">Guardar</Button>;
@@ -100,12 +107,13 @@ componente** al principio de su CSS (`--terminal-bg: …`) y documenta por qué.
 
 1. **Decide el nivel** (atom, molecule u organism) y crea la carpeta en kebab-case:
    `src/components/atoms/badge/`.
-2. **`index.jsx`**: componente funcional con `propTypes` y valores por defecto en la desestructuración.
+2. **`index.tsx`**: componente funcional tipado. Exporta su `interface BadgeProps` (con comentarios JSDoc en cada
+   prop, que Storybook muestra en la tabla de args) y pon los valores por defecto en la desestructuración.
    Acepta `className` y reenvía el resto de props (`...rest`) al elemento raíz.
 3. **`styles.css`**: clases con prefijo `ds-` y metodología BEM (`.ds-badge`, `.ds-badge__icon`,
    `.ds-badge--success`). **Solo tokens**, sin colores ni px fijos.
-4. **`badge.story.jsx`**: `export default { title: "Atoms/Badge", component: Badge }` y una story por variante.
-5. **Expórtalo** en `src/components/index.js`.
+4. **`badge.story.tsx`**: `export default { title: "Atoms/Badge", component: Badge }` y una story por variante.
+5. **Expórtalo** (componente y tipos) en `src/components/index.ts` y añade su entrada en `vite.lib.config.ts` y en `exports` de `package.json`.
 6. Comprueba que se ve bien en el **tema claro y oscuro**: usa el selector de tema de la barra de Storybook.
 
 ---
