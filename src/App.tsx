@@ -3,7 +3,7 @@ import "./App.css";
 
 import { Button, Icon, Table } from "./components";
 
-const rows = Array.from({ length: 12 }, (_, i) => ({ id: i + 1, name: `Elemento ${i + 1}` }));
+const rows = Array.from({ length: 12 }, (_, i) => ({ id: i + 1, name: `Item ${i + 1}` }));
 
 /** Small demo page. The full catalogue lives in Storybook (npm run storybook:dev). */
 const App = () => {
@@ -20,7 +20,7 @@ const App = () => {
       <header className="app__header">
         <h1>React components</h1>
         <Button variant="secondary" onClick={toggleTheme}>
-          Tema {theme === "light" ? "oscuro" : "claro"}
+          {theme === "light" ? "Dark" : "Light"} theme
         </Button>
       </header>
 
@@ -35,7 +35,7 @@ const App = () => {
 
       <section className="app__section">
         <h2>Table</h2>
-        <Table headers={["Id", "Nombre"]} rows={rows} pagination={{ pageSize: 5 }} />
+        <Table headers={["Id", "Name"]} rows={rows} pagination={{ pageSize: 5 }} />
       </section>
     </main>
   );

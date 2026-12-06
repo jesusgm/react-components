@@ -6,7 +6,7 @@ interface DotProps {
 const Dot = ({ active, onClick }: DotProps) => (
   <button
     type="button"
-    aria-label="Ir a la imagen"
+    aria-label="Go to image"
     aria-current={active ? "true" : undefined}
     onClick={() => onClick()}
     className={`ds-slider__dot ${active ? "ds-slider__dot--active" : ""}`}

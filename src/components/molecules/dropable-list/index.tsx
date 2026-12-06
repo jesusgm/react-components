@@ -19,7 +19,7 @@ export interface DropableListProps {
   emptyText?: string;
 }
 
-function DropableList({ types = [], value, emptyText = "Arrastra elementos aquí" }: DropableListProps) {
+function DropableList({ types = [], value, emptyText = "Drag items here" }: DropableListProps) {
   const [list, setList] = useState<DropableItem[]>(value ? value : []);
   const [over, setOver] = useState(false);
 

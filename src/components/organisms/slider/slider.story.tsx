@@ -17,7 +17,7 @@ export default {
 export const Slideshow = () => (
   <div>
     <h3>Image slider</h3>
-    <p>Slider de imágenes: recibe las URLs por la prop <code>images</code>.</p>
+    <p>Image slider: it receives the URLs through the <code>images</code> prop.</p>
     <Slider images={images} arrows dots autoSlideSeconds={5} height={250} />
   </div>
 );

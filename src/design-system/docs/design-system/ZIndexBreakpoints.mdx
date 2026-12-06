@@ -6,16 +6,16 @@ import { zIndices, breakpoints } from "../../tokens";
 
 # Z-index & Breakpoints
 
-## Capas (z-index)
+## Layers (z-index)
 
-Usa siempre estos niveles: así se evitan las guerras de `z-index: 99999`.
+Always use these levels: it avoids `z-index: 99999` wars.
 
 <ZIndexTable tokens={zIndices} />
 
 ## Breakpoints
 
-Las variables CSS no se pueden usar dentro de `@media`, así que los breakpoints se documentan aquí y se exportan
-en JS (`import { breakpoints } from "src/design-system/tokens"`). Diseña *mobile first* con `min-width`.
+CSS variables cannot be used inside `@media`, so breakpoints are documented here and exported
+in JS (`import { breakpoints } from "src/design-system/tokens"`). Design *mobile first* with `min-width`.
 
 <BreakpointTable breakpoints={breakpoints} />
 

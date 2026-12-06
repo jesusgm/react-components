@@ -34,9 +34,9 @@ function CopyToken({ name }: { name: string }) {
   };
 
   return (
-    <button type="button" className="dsdoc-copy" onClick={copy} title={`Copiar ${text}`}>
+    <button type="button" className="dsdoc-copy" onClick={copy} title={`Copy ${text}`}>
       <code>{name}</code>
-      <span className="dsdoc-copy__hint">{copied ? "¡Copiado!" : "Copiar"}</span>
+      <span className="dsdoc-copy__hint">{copied ? "Copied!" : "Copy"}</span>
     </button>
   );
 }
@@ -107,9 +107,9 @@ export function SemanticColors({ groups }: { groups: TokenGroup[] }) {
             <thead>
               <tr>
                 <th>Token</th>
-                <th>Uso</th>
-                <th>Claro</th>
-                <th>Oscuro</th>
+                <th>Usage</th>
+                <th>Light</th>
+                <th>Dark</th>
               </tr>
             </thead>
             <tbody>
@@ -146,7 +146,7 @@ export function SemanticColors({ groups }: { groups: TokenGroup[] }) {
 export function TokenTable({
   tokens,
   preview,
-  previewLabel = "Ejemplo",
+  previewLabel = "Example",
 }: {
   tokens: TokenEntry[];
   preview?: (name: string) => ReactNode;
@@ -157,8 +157,8 @@ export function TokenTable({
       <thead>
         <tr>
           <th>Token</th>
-          <th>Valor</th>
-          <th>Uso</th>
+          <th>Value</th>
+          <th>Usage</th>
           {preview ? <th>{previewLabel}</th> : null}
         </tr>
       </thead>
@@ -199,7 +199,7 @@ export function FontFamilies({ tokens }: { tokens: TokenEntry[] }) {
       tokens={tokens}
       preview={(name) => (
         <span style={{ fontFamily: `var(${name})`, fontSize: "var(--font-size-lg)" }}>
-          El veloz murciélago hindú 0123456789
+          The quick brown fox jumps over the lazy dog 0123456789
         </span>
       )}
     />
@@ -211,7 +211,7 @@ export function TypeScale({ tokens }: { tokens: TokenEntry[] }) {
     <TokenTable
       tokens={tokens}
       preview={(name) => (
-        <span style={{ fontSize: `var(${name})`, lineHeight: "var(--line-height-tight)" }}>Aa Sistema de diseño</span>
+        <span style={{ fontSize: `var(${name})`, lineHeight: "var(--line-height-tight)" }}>Aa Design system</span>
       )}
     />
   );
@@ -222,7 +222,7 @@ export function FontWeights({ tokens }: { tokens: TokenEntry[] }) {
     <TokenTable
       tokens={tokens}
       preview={(name) => (
-        <span style={{ fontWeight: `var(${name})`, fontSize: "var(--font-size-lg)" }}>Sistema de diseño</span>
+        <span style={{ fontWeight: `var(${name})`, fontSize: "var(--font-size-lg)" }}>Design system</span>
       )}
     />
   );
@@ -234,8 +234,8 @@ export function LineHeights({ tokens }: { tokens: TokenEntry[] }) {
       tokens={tokens}
       preview={(name) => (
         <p className="dsdoc-lh" style={{ lineHeight: `var(${name})` }}>
-          Los tokens son las decisiones visuales del sistema: colores, espacios y tipografía, guardadas como variables
-          para que todos los componentes las compartan.
+          Tokens are the visual decisions of the system: colors, spacing and typography, stored as variables
+          so that every component shares them.
         </p>
       )}
     />
@@ -299,7 +299,7 @@ export function DurationSamples({ tokens }: { tokens: TokenEntry[] }) {
   return (
     <TokenTable
       tokens={tokens}
-      previewLabel="Pasa el ratón"
+      previewLabel="Hover me"
       preview={(name) => <MotionBox duration={name} easing="--easing-standard" />}
     />
   );
@@ -309,7 +309,7 @@ export function EasingSamples({ tokens }: { tokens: TokenEntry[] }) {
   return (
     <TokenTable
       tokens={tokens}
-      previewLabel="Pasa el ratón"
+      previewLabel="Hover me"
       preview={(name) => <MotionBox duration="--duration-slower" easing={name} />}
     />
   );
@@ -331,10 +331,10 @@ export function BreakpointTable({ breakpoints }: { breakpoints: Record<string, n
     <table className="dsdoc-table">
       <thead>
         <tr>
-          <th>Nombre</th>
-          <th>Ancho mínimo</th>
+          <th>Name</th>
+          <th>Min width</th>
           <th>Media query</th>
-          <th>Activo ahora</th>
+          <th>Active now</th>
         </tr>
       </thead>
       <tbody>
@@ -363,19 +363,19 @@ export function TokenShowcase() {
     <div className="dsdoc-showcase">
       {["light", "dark"].map((theme) => (
         <div key={theme} className="dsdoc-showcase__panel" data-theme={theme}>
-          <span className="dsdoc-showcase__eyebrow">tema {theme === "light" ? "claro" : "oscuro"}</span>
-          <h4 className="dsdoc-showcase__title">Tarjeta hecha con tokens</h4>
+          <span className="dsdoc-showcase__eyebrow">{theme === "light" ? "light" : "dark"} theme</span>
+          <h4 className="dsdoc-showcase__title">Card built with tokens</h4>
           <p className="dsdoc-showcase__text">
-            Superficie, texto, borde, radio, espacios y sombra salen de variables semánticas.
+            Surface, text, border, radius, spacing and shadow all come from semantic variables.
           </p>
           <div className="dsdoc-showcase__actions">
-            <span className="dsdoc-showcase__btn dsdoc-showcase__btn--primary">Primario</span>
-            <span className="dsdoc-showcase__btn">Secundario</span>
+            <span className="dsdoc-showcase__btn dsdoc-showcase__btn--primary">Primary</span>
+            <span className="dsdoc-showcase__btn">Secondary</span>
           </div>
           <div className="dsdoc-showcase__badges">
-            <span className="dsdoc-badge dsdoc-badge--success">Éxito</span>
-            <span className="dsdoc-badge dsdoc-badge--warning">Aviso</span>
-            <span className="dsdoc-badge dsdoc-badge--danger">Peligro</span>
+            <span className="dsdoc-badge dsdoc-badge--success">Success</span>
+            <span className="dsdoc-badge dsdoc-badge--warning">Warning</span>
+            <span className="dsdoc-badge dsdoc-badge--danger">Danger</span>
             <span className="dsdoc-badge dsdoc-badge--info">Info</span>
           </div>
         </div>

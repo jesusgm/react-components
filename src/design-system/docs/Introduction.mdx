@@ -4,84 +4,85 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # React components
 
-Librería de componentes React reutilizables para montar aplicaciones web sin empezar de cero cada vez.
-Se organiza en dos capas:
+A library of reusable React components for building web applications without starting from scratch every time.
+It is organized in two layers:
 
-1. **Design System**: los *tokens* (variables CSS) con las decisiones visuales básicas: colores, espacios,
-   tipografía, radios, sombras, movimiento… Es la base de todo lo demás.
-2. **Componentes**: piezas de interfaz construidas **solo** con esos tokens y organizadas según
+1. **Design System**: the *tokens* (CSS variables) holding the basic visual decisions: colors, spacing,
+   typography, radii, shadows, motion… Everything else is built on top of them.
+2. **Components**: interface pieces built **only** with those tokens and organized following
    [Atomic Design](https://atomicdesign.bradfrost.com/).
 
 ---
 
 ## Atomic Design
 
-Atomic Design divide la interfaz en niveles de complejidad creciente. Cada nivel se construye combinando
-piezas del nivel anterior.
+Atomic Design splits the interface into levels of increasing complexity. Each level is built by combining
+pieces from the level below.
 
-| Nivel | Qué es | Criterio en esta librería | Ejemplos |
+| Level | What it is | Criteria in this library | Examples |
 | --- | --- | --- | --- |
-| **Tokens** | Decisiones visuales sin forma propia | Variables CSS en `src/design-system/tokens.css` | `--color-primary`, `--space-4` |
-| **Atoms** | La pieza mínima con sentido propio, que no se puede dividir más | Envuelve un único elemento HTML o un recurso | Button, Icon, Code Highlighter, Video Player |
-| **Molecules** | Grupo pequeño de átomos que funciona como una unidad, con una sola responsabilidad | Combina unos pocos elementos con algo de lógica propia | File Input, Dropable List, List, Tag Cloud, Chart |
-| **Organisms** | Sección completa de interfaz formada por moléculas y átomos | Tiene subcomponentes propios y estado complejo | Table, Slider, Editor, Terminal, Presenter |
+| **Tokens** | Visual decisions with no shape of their own | CSS variables in `src/design-system/tokens.css` | `--color-primary`, `--space-4` |
+| **Atoms** | The smallest piece with its own meaning, which cannot be split any further | Wraps a single HTML element or resource | Button, Icon, Code Highlighter, Video Player |
+| **Molecules** | A small group of atoms that works as a unit, with a single responsibility | Combines a few elements with some logic of its own | File Input, Dropable List, List, Tag Cloud, Chart |
+| **Organisms** | A complete section of the interface made of molecules and atoms | Has its own subcomponents and complex state | Table, Slider, Editor, Terminal, Presenter |
 
-> Si dudas entre dos niveles, quédate con el más bajo. Un componente puede "subir" de nivel más adelante,
-> pero bajarlo obliga a romperlo en piezas.
+> If you are unsure between two levels, pick the lower one. A component can move "up" a level later,
+> but moving it down means breaking it into pieces.
 
-### Estructura de carpetas
+### Folder structure
 
 ```
 src/
 ├── design-system/
-│   ├── tokens.css     ← variables CSS (primitivas + semánticas, tema claro/oscuro)
-│   ├── base.css       ← estilos base (body, títulos, foco…)
-│   ├── index.css      ← punto de entrada: normalize + tokens + base
-│   ├── tokens.ts      ← catálogo de tokens para la documentación + breakpoints
-│   └── docs/          ← estas páginas
+│   ├── tokens.css     ← CSS variables (primitive + semantic, light/dark theme)
+│   ├── base.css       ← base styles (body, headings, focus…)
+│   ├── index.css      ← entry point: normalize + tokens + base
+│   ├── tokens.ts      ← token catalogue for the documentation + breakpoints
+│   └── docs/          ← these pages
 └── components/
     ├── atoms/
     ├── molecules/
     ├── organisms/
-    └── index.ts       ← exporta todos los componentes y sus tipos
+    ├── entries.json   ← public entry points (subpath → folder)
+    └── index.ts       ← exports every component and its types
 ```
 
 ---
 
-## Cómo usar la librería
+## How to use the library
 
-Instala el paquete y las dependencias de los componentes que vayas a usar (ver el README):
+Install the package and the dependencies of the components you are going to use (see the README):
 
 ```bash
 npm install @jesusgm/react-components
 ```
 
-Importa el CSS del sistema de diseño **una sola vez** en la raíz de la app e importa cada componente desde su
-propio punto de entrada (su CSS se carga solo):
+Import the design system CSS **once** at the root of the app, and import each component from its own
+entry point (its CSS loads automatically):
 
 ```tsx
 import "@jesusgm/react-components/styles.css";
 import Button from "@jesusgm/react-components/button";
 
 export default function App() {
-  return <Button variant="primary">Guardar</Button>;
+  return <Button variant="primary">Save</Button>;
 }
 ```
 
 ---
 
-## Reglas de los tokens
+## Token rules
 
-Los tokens tienen dos capas:
+Tokens come in two layers:
 
-- **Primitivos** (`--indigo-600`, `--gray-200`…): la paleta en bruto. **Nunca** se usan directamente en un componente.
-- **Semánticos** (`--color-primary`, `--color-text-muted`, `--color-border`…): describen la *intención*.
-  Son los que usan los componentes, y los que cambian con el tema oscuro.
+- **Primitives** (`--indigo-600`, `--gray-200`…): the raw palette. They are **never** used directly in a component.
+- **Semantic** (`--color-primary`, `--color-text-muted`, `--color-border`…): they describe the *intent*.
+  These are the ones components use, and the ones that change with the dark theme.
 
-Las escalas sin color (`--space-*`, `--radius-*`, `--font-size-*`, `--shadow-*`, `--duration-*`…) se usan directamente.
+Scales without color (`--space-*`, `--radius-*`, `--font-size-*`, `--shadow-*`, `--duration-*`…) are used directly.
 
 ```css
-/* ✅ Bien */
+/* ✅ Good */
 .ds-card {
   padding: var(--space-6);
   border: var(--border-width-1) solid var(--color-border);
@@ -90,7 +91,7 @@ Las escalas sin color (`--space-*`, `--radius-*`, `--font-size-*`, `--shadow-*`,
   color: var(--color-text);
 }
 
-/* ❌ Mal: valores fijos o primitivos */
+/* ❌ Bad: hard-coded values or primitives */
 .card {
   padding: 22px;
   border: 1px solid #ddd;
@@ -98,33 +99,33 @@ Las escalas sin color (`--space-*`, `--radius-*`, `--font-size-*`, `--shadow-*`,
 }
 ```
 
-Si un componente necesita un valor propio (por ejemplo, los colores de Terminal), defínelo como **token de
-componente** al principio de su CSS (`--terminal-bg: …`) y documenta por qué.
+If a component needs a value of its own (for example, the Terminal colors), define it as a **component
+token** at the top of its CSS (`--terminal-bg: …`) and document why.
 
 ---
 
-## Crear un componente nuevo
+## Creating a new component
 
-1. **Decide el nivel** (atom, molecule u organism) y crea la carpeta en kebab-case:
+1. **Choose the level** (atom, molecule or organism) and create the folder in kebab-case:
    `src/components/atoms/badge/`.
-2. **`index.tsx`**: componente funcional tipado. Exporta su `interface BadgeProps` (con comentarios JSDoc en cada
-   prop, que Storybook muestra en la tabla de args) y pon los valores por defecto en la desestructuración.
-   Acepta `className` y reenvía el resto de props (`...rest`) al elemento raíz.
-3. **`styles.css`**: clases con prefijo `ds-` y metodología BEM (`.ds-badge`, `.ds-badge__icon`,
-   `.ds-badge--success`). **Solo tokens**, sin colores ni px fijos.
-4. **`badge.story.tsx`**: `export default { title: "Atoms/Badge", component: Badge }` y una story por variante.
-5. **Expórtalo** (componente y tipos) en `src/components/index.ts` y añade su entrada en `vite.lib.config.ts` y en `exports` de `package.json`.
-6. Comprueba que se ve bien en el **tema claro y oscuro**: usa el selector de tema de la barra de Storybook.
+2. **`index.tsx`**: a typed function component. Export its `interface BadgeProps` (with a JSDoc comment on each
+   prop, which Storybook shows in the args table) and set the default values in the destructuring.
+   Accept `className` and forward the remaining props (`...rest`) to the root element.
+3. **`styles.css`**: classes with the `ds-` prefix and the BEM methodology (`.ds-badge`, `.ds-badge__icon`,
+   `.ds-badge--success`). **Tokens only**, no hard-coded colors or px.
+4. **`badge.story.tsx`**: `export default { title: "Atoms/Badge", component: Badge }` and one story per variant.
+5. **Export it** (component and types) in `src/components/index.ts`, and add its entry to `src/components/entries.json` and to `exports` in `package.json`.
+6. Check that it looks right in both the **light and dark themes**: use the theme selector in the Storybook toolbar.
 
 ---
 
-## Tema oscuro
+## Dark theme
 
-El tema se controla con el atributo `data-theme` en cualquier elemento (normalmente `<html>`):
+The theme is controlled with the `data-theme` attribute on any element (usually `<html>`):
 
 ```js
-document.documentElement.dataset.theme = "dark"; // o "light"
+document.documentElement.dataset.theme = "dark"; // or "light"
 ```
 
-Todos los tokens semánticos se redefinen en `[data-theme="dark"]`, así que un componente bien construido
-se adapta solo. En Storybook se cambia con el selector **Theme** de la barra superior.
+Every semantic token is redefined under `[data-theme="dark"]`, so a well-built component
+adapts on its own. In Storybook, switch it with the **Theme** selector in the top toolbar.

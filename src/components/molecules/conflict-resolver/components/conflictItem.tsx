@@ -16,7 +16,7 @@ function ConflictItem({ data, resolve, result }: ConflictItemProps) {
     <div className="ds-conflict-item">
       <div className="ds-conflict-item__cell ds-conflict-item__cell--local">
         <span className="ds-conflict-item__data">{data.local}</span>
-        <Button variant="ghost" size="sm" iconOnly aria-label="Usar local" onClick={() => resolve(data.id, data.local ?? "")}>
+        <Button variant="ghost" size="sm" iconOnly aria-label="Use local" onClick={() => resolve(data.id, data.local ?? "")}>
           <FontAwesomeIcon icon={faArrowRight} />
         </Button>
       </div>
@@ -26,12 +26,12 @@ function ConflictItem({ data, resolve, result }: ConflictItemProps) {
         }`}
       >
         <span className="ds-conflict-item__data">{result}</span>
-        <Button variant="ghost" size="sm" iconOnly aria-label="Limpiar" onClick={() => resolve(data.id, "")}>
+        <Button variant="ghost" size="sm" iconOnly aria-label="Clear" onClick={() => resolve(data.id, "")}>
           <FontAwesomeIcon icon={faXmark} />
         </Button>
       </div>
       <div className="ds-conflict-item__cell ds-conflict-item__cell--remote">
-        <Button variant="ghost" size="sm" iconOnly aria-label="Usar remoto" onClick={() => resolve(data.id, data.remote ?? "")}>
+        <Button variant="ghost" size="sm" iconOnly aria-label="Use remote" onClick={() => resolve(data.id, data.remote ?? "")}>
           <FontAwesomeIcon icon={faArrowLeft} />
         </Button>
         <span className="ds-conflict-item__data">{data.remote}</span>

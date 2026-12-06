@@ -26,8 +26,8 @@ function ConflictResolver({ conflicts, onChange }: ConflictResolverProps) {
     <div className="ds-conflict-resolver">
       <div className="ds-conflict-resolver__header">
         <span>Local</span>
-        <span>Resultado</span>
-        <span>Remoto</span>
+        <span>Result</span>
+        <span>Remote</span>
       </div>
       {conflicts.map((conflict) => (
         <ConflictItem key={conflict.id} data={conflict} result={result[conflict.id]} resolve={resolve} />
