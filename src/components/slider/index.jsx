@@ -7,6 +7,11 @@ import Dots from "./components/dots";
 
 import "./styles.css";
 
+const imageModules = import.meta.glob("./images/*.{png,jpg,jpeg,svg}", {
+  eager: true,
+  import: "default",
+});
+
 const propTypes = {
   /** Activates autoslides every X number of seconds */
   autoSlideSeconds: PropTypes.number,
@@ -23,9 +28,7 @@ class Slider extends Component {
     super(props);
 
     this.state = {
-      images: this.importImages(
-        require.context("./images", false, /\.(png|jpe?g|svg)$/)
-      ),
+      images: this.importImages(),
       currentIndex: 0,
       translateValue: 0
     };
@@ -47,8 +50,10 @@ class Slider extends Component {
     }
   }
 
-  importImages(r) {
-    return r.keys().map(r);
+  importImages() {
+    return Object.keys(imageModules)
+      .sort()
+      .map((key) => imageModules[key]);
   }
 
   restartTimmer() {

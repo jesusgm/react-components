@@ -1,11 +1,20 @@
 .tag-cloud-container {
-    min-height: 300px;
+  min-height: 300px;
 }
 
 .tag-cloud {
-    flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 20px;
+  padding: 10px;
+  width: 100%;
+  min-height: 300px;
+  font-family: sans-serif;
 }
 
-.tag-cloud>div {
-    transition: 1.4s;
+.tag-cloud__tag {
+  display: inline-block;
+  transition: 1.4s;
 }

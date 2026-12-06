@@ -1,0 +1,17 @@
+{
+  "components": {
+    "presenter": {
+      "id": "presenter",
+      "path": "./src/components/presenter/presenter.story.jsx",
+      "name": "Presenter",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Presenter",
+        "exportName": "default",
+        "filePath": "src/components/presenter/index.jsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

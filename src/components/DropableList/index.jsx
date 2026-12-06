@@ -1,57 +1,50 @@
-import React, { Component } from "react";
+import React, { useState } from "react";
 import PropTypes from "prop-types";
-import { Droppable } from "react-drag-and-drop";
+import Draggable from "./draggable";
 import "./styles.css";
 
 const propTypes = {
   types: PropTypes.array,
-  value: PropTypes.array
+  value: PropTypes.array,
 };
 
-class DropableList extends Component {
-  constructor(props) {
-    super(props);
+function DropableList({ types = [], value }) {
+  const [list, setList] = useState(value ? value : []);
 
-    this.state = {
-      list: props.value ? props.value : []
-    };
+  const accepts = (e) => types.some((t) => e.dataTransfer.types.includes(t));
 
-    this.onDrop = this.onDrop.bind(this);
-  }
+  const onDragOver = (e) => {
+    if (accepts(e)) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "copy";
+    }
+  };
 
-  onDrop(data) {
-    console.log(data);
-    this.setState({
-      list: [...this.state.list, JSON.parse(data.listitem)]
-    });
-  }
+  const onDrop = (e) => {
+    e.preventDefault();
+    const type = types.find((t) => e.dataTransfer.types.includes(t));
+    if (!type) return;
+    const item = JSON.parse(e.dataTransfer.getData(type));
+    setList((prev) => [...prev, item]);
+  };
 
-  remove(i) {
-    this.setState({
-      list: this.state.list.filter((elm, index) => index !== i)
-    });
-  }
+  const remove = (i) => setList((prev) => prev.filter((elm, index) => index !== i));
 
-  render() {
-    return (
-      <div>
-        <Droppable types={this.props.types} onDrop={data => this.onDrop(data)}>
-          <ul className="dropable-list">
-            {this.state.list.length > 0
-              ? this.state.list.map((listItem, pos) => (
-                  <li key={listItem.id}>
-                    {listItem.name}
-                    <button onClick={() => this.remove(pos)}>Eliminar</button>
-                  </li>
-                ))
-              : null}
-          </ul>
-        </Droppable>
-      </div>
-    );
-  }
+  return (
+    <div onDragOver={onDragOver} onDrop={onDrop}>
+      <ul className="dropable-list">
+        {list.map((listItem, pos) => (
+          <li key={`${listItem.id}-${pos}`}>
+            {listItem.name}
+            <button onClick={() => remove(pos)}>Eliminar</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
 DropableList.propTypes = propTypes;
 
+export { Draggable };
 export default DropableList;

@@ -1,0 +1,29 @@
+{
+  "components": {
+    "videoplayer": {
+      "id": "videoplayer",
+      "name": "VideoPlayer",
+      "path": "./src/components/youtube-player/video-player.story.jsx",
+      "import": "import VideoPlayer from './index';",
+      "stories": {
+        "videoplayer--you-tube": {
+          "id": "videoplayer--you-tube",
+          "name": "You Tube",
+          "snippet": "const YouTube = () => (\n  <div>\n    <h3>YouTube</h3>\n    <VideoPlayer src=\"https://www.youtube.com/embed/sOnqjkJTMaA\" />\n  </div>\n);",
+          "template": [
+            "const YouTube = () => (\n  <div>\n    <h3>YouTube</h3>\n    <VideoPlayer src=\"https://www.youtube.com/embed/sOnqjkJTMaA\" />\n  </div>\n);"
+          ]
+        },
+        "videoplayer--line-awesome": {
+          "id": "videoplayer--line-awesome",
+          "name": "Line Awesome",
+          "snippet": "const LineAwesome = () => (\n  <div>\n    <h3>Vimeo</h3>\n    <VideoPlayer src=\"https://vimeo.com/155035278\" />\n  </div>\n);",
+          "template": [
+            "const LineAwesome = () => (\n  <div>\n    <h3>Vimeo</h3>\n    <VideoPlayer src=\"https://vimeo.com/155035278\" />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

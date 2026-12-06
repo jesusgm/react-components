@@ -2,18 +2,32 @@ import React, { useState, useEffect } from "react";
 import "./font-awesome/css/all.min.css";
 import "./line-awesome/css/line-awesome.min.css";
 
-function Icon({ font, name, brand, spin, size, pulse, className }) {
-  let [icon, setIcon] = useState("");
+function Icon({
+  font = "fa",
+  name,
+  brand = false,
+  spin = false,
+  size = "",
+  pulse = false,
+  className = "",
+}) {
+  const [icon, setIcon] = useState("");
 
-  useEffect(async () => {
-    let importedIcon = await import(`./bootstrap-icons/${name}.svg`);
-    setIcon(importedIcon.default);
-  }, []);
+  useEffect(() => {
+    if (font !== "bootstrap") return;
+    let cancelled = false;
+    import(`./bootstrap-icons/${name}.svg`).then((importedIcon) => {
+      if (!cancelled) setIcon(importedIcon.default);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [font, name]);
 
   if (font === "bootstrap") {
     return (
       <span className="icon bootstrap">
-        <img src={icon} alt={name} />
+        {icon ? <img src={icon} alt={name} /> : null}
       </span>
     );
   }
@@ -25,14 +39,5 @@ function Icon({ font, name, brand, spin, size, pulse, className }) {
     />
   );
 }
-
-Icon.defaultProps = {
-  font: "fa",
-  brand: false,
-  spin: false,
-  pulse: false,
-  size: "",
-  className: "",
-};
 
 export default Icon;

@@ -1,6 +1,5 @@
 import React from "react";
-import DropableLst from "./index";
-import { Draggable } from "react-drag-and-drop";
+import DropableLst, { Draggable } from "./index";
 
 export default { title: "Dropable List" };
 

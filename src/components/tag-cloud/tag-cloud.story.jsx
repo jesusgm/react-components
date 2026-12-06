@@ -7,7 +7,6 @@ export default {
 };
 
 const imports = `
-npm install react-tag-cloud --save
 npm install randomcolor --save
 `;
 
@@ -26,7 +25,7 @@ export const TagCloudExample = () => (
       ]}
     />
     <h3>Dependencies</h3>
-    <p>This components use "react-tag-cloud" and "randomcolor".</p>
+    <p>This component uses "randomcolor".</p>
     <p>Install it executing:</p>
     <Code>{imports}</Code>
   </div>

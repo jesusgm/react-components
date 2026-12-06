@@ -4,14 +4,11 @@ import "./App.css";
 // import FileInput from "./components/fileInput";
 // import ConflictsResolver from "./components/conflictResolver";
 
-// import { Draggable } from "react-drag-and-drop";
-// import DropableList from "./components/DropableList";
+// import DropableList, { Draggable } from "./components/DropableList";
 
 // import BinaryClock from "./components/binaryClock";
 
 // import Editor from "./components/editor";
-
-// import ReactMarkdown from "react-markdown";
 
 // import CodeHightligter from "./components/code-hightlighter";
 
@@ -131,10 +128,7 @@ const App = () => {
       <Icon font="bootstrap" name="thermometer" />
       <Icon font="bootstrap" name="trash" />
       <Icon font="bootstrap" name="tree" />
-      {/* <ReactMarkdown
-                  source={"# This is a header\n\nAnd this is a paragraph"}
-                />
-                <CodeHightligter lang="python">
+      {/* <CodeHightligter lang="python">
                   var list = []; list.push(1); list.push(2); list.push(3);
                   list.forEach(el => console.log(el));
                 </CodeHightligter>

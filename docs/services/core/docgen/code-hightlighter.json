@@ -1,0 +1,14 @@
+{
+  "components": {
+    "code-hightlighter": {
+      "id": "code-hightlighter",
+      "path": "./src/components/code-hightlighter/code-hightlighter.story.jsx",
+      "name": "CodeHightlighter",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/components/code-hightlighter/code-hightlighter.story.jsx: (4:0)\n> 4 | export default { title: \"Code Hightlighter\" };\n    | ^\n\n./src/components/code-hightlighter/code-hightlighter.story.jsx:\nimport React from \"react\";\nimport CodeHghtr from \"./index\";\n\nexport default { title: \"Code Hightlighter\" };\n\nconst javascriptcontent = `\n  let three = 1 + 2; // This is a comment\n  /*\n    this is a multiline content\n  */\n\n  export const javascript = () => (\n    <div>\n      <h2>Code Hightlighter javascript</h2>\n      <CodeHghtr lang=\"javascript\">\n        {javascriptcontent}\n      </CodeHghtr>\n    </div>\n  );\n\n`;\n\nexport const javascript = () => (\n  <div>\n    <h2>Code Hightlighter javascript</h2>\n    <CodeHghtr lang=\"javascript\">{javascriptcontent}</CodeHghtr>\n  </div>\n);\n\nconst bashcontent = `\n  #!/bin/bash\n\n  ###### CONFIG\n  ACCEPTED_HOSTS=\"/root/.hag_accepted.conf\"\n  BE_VERBOSE=false\n\n  if [ \"$UID\" -ne 0 ]\n  then\n  echo \"Superuser rights required\"\n  exit 2\n  fi\n`;\n\nexport const Bash = () => (\n  <div>\n    <h2>Code Hightlighter bash</h2>\n    <CodeHghtr lang=\"bash\">{bashcontent}</CodeHghtr>\n  </div>\n);\n\nconst sqlcontent = ` \n  CREATE TABLE \"topic\" ( \n    \"id\" serial NOT NULL PRIMARY KEY, \n    \"forum_id\" integer NOT NULL, \n    \"subject\" varchar(255) NOT NULL \n  ); \n    \n  ALTER TABLE \"topic\"\n  ADD CONSTRAINT forum_id FOREIGN KEY (\"forum_id\") \n  REFERENCES \"forum\" (\"id\"); -- \n\n  Initials insert into \"topic\" (\"forum_id\", \"subject\") values (2,'D''artagnian'); \n`;\n\nexport const sql = () => (\n  <div>\n    <h2>SQL</h2>\n    <CodeHghtr lang=\"sql\">{sqlcontent}</CodeHghtr>\n  </div>\n);\n"
+      }
+    }
+  }
+}

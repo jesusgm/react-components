@@ -8,7 +8,7 @@ export default {
 
 const imports = `    
 npm install --save @ckeditor/ckeditor5-react 
-npm install --save @ckeditor/ckeditor5-build-classic
+npm install --save ckeditor5
 `;
 
 export const editor = () => (
