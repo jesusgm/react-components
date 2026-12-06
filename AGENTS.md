@@ -68,5 +68,9 @@ If the component needs a third-party dependency, add it as an **optional peer de
 - `src/stories.test.tsx` renders every story (via `composeStories`) in the light and dark themes and fails on any `console.error`. Chart and Editor stories are skipped because their dependencies need a real browser.
 - `scripts/keyboard-check.mjs` (`npm run test:keyboard`) drives headless Chrome over the DevTools Protocol against the built Storybook, presses real keys in both themes and checks focus/ARIA. It catches what jsdom cannot, e.g. browsers refusing to focus `visibility: hidden` elements (floating panels are hidden with `opacity: 0` while they are measured for that reason).
 
-## Pending work
-`TODO.md` holds the prioritized list of missing components and the "definition of done" for each one. Tick a component off there when you complete it.
+## Definition of done for a new component
+1. Code in `src/components/<level>/<name>/` using only semantic design tokens.
+2. A story and a test next to it.
+3. Registered in the 4 places listed under "Adding a public component".
+4. Reviewed in the light and dark themes, with keyboard navigation and ARIA (add a check to `scripts/keyboard-check.mjs` if it is interactive).
+5. `npm run typecheck`, `npm test` and `npm run build` pass.
