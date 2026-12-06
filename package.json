@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "storybook:dev": "storybook dev -p 6006",
-    "storybook:build": "storybook build -o docs",
+    "storybook:build": "storybook build -o storybook-static",
     "doc:dev": "npm run storybook:dev",
     "doc:build": "npm run storybook:build"
   },

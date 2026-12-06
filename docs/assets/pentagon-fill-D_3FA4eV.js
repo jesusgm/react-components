@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t;function n(){return(n=e((()=>{t=`data:image/svg+xml,%3csvg%20width='1em'%20height='1em'%20viewBox='0%200%2016%2016'%20class='bi%20bi-pentagon-fill'%20fill='currentColor'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M8%200l8%206.5-3%209.5H3L0%206.5%208%200z'/%3e%3c/svg%3e`})))()}n();export{t as default};
