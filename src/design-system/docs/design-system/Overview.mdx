@@ -5,37 +5,37 @@ import { TokenShowcase } from "../blocks";
 
 # Design System
 
-El sistema de diseño reúne las **decisiones visuales** compartidas por todos los componentes. Están
-definidas como variables CSS (*design tokens*) en `src/design-system/tokens.css`, que es la **única fuente de verdad**.
-Los valores de estas páginas se leen en vivo del CSS, así que siempre están al día.
+The design system gathers the **visual decisions** shared by every component. They are
+defined as CSS variables (*design tokens*) in `src/design-system/tokens.css`, which is the **single source of truth**.
+The values on these pages are read live from the CSS, so they are always up to date.
 
 <TokenShowcase />
 
-## Capas de tokens
+## Token layers
 
-| Capa | Ejemplo | ¿Se usa en componentes? |
+| Layer | Example | Used in components? |
 | --- | --- | --- |
-| **Primitivos de color** | `--indigo-600`, `--gray-200` | ❌ No, solo para definir los semánticos |
-| **Semánticos de color** | `--color-primary`, `--color-border` | ✅ Sí, y cambian con el tema |
-| **Escalas** | `--space-4`, `--radius-md`, `--font-size-sm`, `--shadow-md` | ✅ Sí |
-| **Tokens de componente** | `--terminal-bg` | Solo dentro de su propio componente |
+| **Color primitives** | `--indigo-600`, `--gray-200` | ❌ No, only to define the semantic ones |
+| **Semantic colors** | `--color-primary`, `--color-border` | ✅ Yes, and they change with the theme |
+| **Scales** | `--space-4`, `--radius-md`, `--font-size-sm`, `--shadow-md` | ✅ Yes |
+| **Component tokens** | `--terminal-bg` | Only inside their own component |
 
-## Catálogo
+## Catalogue
 
-- [Colors](?path=/docs/design-system-colors--docs): paleta primitiva y colores semánticos (claro/oscuro)
-- [Typography](?path=/docs/design-system-typography--docs): familias, tamaños, pesos e interlineado
-- [Spacing](?path=/docs/design-system-spacing--docs): escala de 4 px
+- [Colors](?path=/docs/design-system-colors--docs): primitive palette and semantic colors (light/dark)
+- [Typography](?path=/docs/design-system-typography--docs): families, sizes, weights and line heights
+- [Spacing](?path=/docs/design-system-spacing--docs): 4 px scale
 - [Radius & Borders](?path=/docs/design-system-radius-borders--docs)
-- [Shadows](?path=/docs/design-system-shadows--docs): niveles de elevación
-- [Sizing](?path=/docs/design-system-sizing--docs): alturas de controles e iconos
-- [Motion](?path=/docs/design-system-motion--docs): duraciones y curvas
+- [Shadows](?path=/docs/design-system-shadows--docs): elevation levels
+- [Sizing](?path=/docs/design-system-sizing--docs): control and icon heights
+- [Motion](?path=/docs/design-system-motion--docs): durations and easing curves
 - [Z-index & Breakpoints](?path=/docs/design-system-z-index-breakpoints--docs)
 
-## Principios
+## Principles
 
-1. **Nada de valores mágicos.** Si falta un valor, se añade un token, no se escribe a mano.
-2. **Semántica antes que paleta.** `--color-danger` y no `--red-600`: así el tema oscuro funciona solo.
-3. **Escala de 4 px.** Espacios y tamaños son múltiplos de 4 para mantener el ritmo visual.
-4. **Accesibilidad.** Los pares texto/fondo semánticos cumplen el contraste WCAG AA, y el foco de teclado
-   siempre es visible (`--color-focus-ring`).
-5. **Movimiento con respeto.** Con `prefers-reduced-motion` las duraciones pasan a 0.
+1. **No magic values.** If a value is missing, add a token instead of writing it by hand.
+2. **Semantics before palette.** `--color-danger`, not `--red-600`: that way the dark theme just works.
+3. **4 px scale.** Spacing and sizes are multiples of 4 to keep a consistent visual rhythm.
+4. **Accessibility.** Semantic text/background pairs meet WCAG AA contrast, and keyboard focus
+   is always visible (`--color-focus-ring`).
+5. **Respectful motion.** With `prefers-reduced-motion` durations become 0.

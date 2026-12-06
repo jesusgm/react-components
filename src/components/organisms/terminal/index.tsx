@@ -76,11 +76,11 @@ const Terminal = ({
     <div className="ds-terminal">
       <div className="ds-terminal__toolbar">
         <div className="ds-terminal__buttons">
-          <button className="ds-terminal__button ds-terminal__button--exit" aria-label="Cerrar">
+          <button className="ds-terminal__button ds-terminal__button--exit" aria-label="Close">
             &#10005;
           </button>
-          <button className="ds-terminal__button" aria-label="Minimizar">&#9472;</button>
-          <button className="ds-terminal__button" aria-label="Maximizar">&#9723;</button>
+          <button className="ds-terminal__button" aria-label="Minimize">&#9472;</button>
+          <button className="ds-terminal__button" aria-label="Maximize">&#9723;</button>
         </div>
         <p className="ds-terminal__title">
           {username}@{host}:~

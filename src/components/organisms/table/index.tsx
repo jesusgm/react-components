@@ -129,7 +129,7 @@ class Table extends Component<TableProps, TableState> {
           <td colSpan={headers ? headers.length : 1}>
             <div className="ds-table__pagination">
               <label className="ds-table__page-size">
-                Filas
+                Rows
                 <select value={pageSize} onChange={this.pageSizeChange}>
                   <option value={5}>5</option>
                   <option value={10}>10</option>
@@ -137,16 +137,16 @@ class Table extends Component<TableProps, TableState> {
                 </select>
               </label>
               <span className="ds-table__page-info">
-                Página {page + 1} de {numPages}
+                Page {page + 1} of {numPages}
               </span>
               <span className="ds-table__page-nav">
-                <Button size="sm" iconOnly aria-label="Página anterior" disabled={page === 0} onClick={() => this.prevPage()}>
+                <Button size="sm" iconOnly aria-label="Previous page" disabled={page === 0} onClick={() => this.prevPage()}>
                   {"‹"}
                 </Button>
                 <Button
                   size="sm"
                   iconOnly
-                  aria-label="Página siguiente"
+                  aria-label="Next page"
                   disabled={page + 1 >= numPages}
                   onClick={() => this.nextPage()}
                 >

@@ -21,108 +21,108 @@ export interface TokenGroup {
 const scale = (prefix: string, steps: (string | number)[]) => steps.map((s) => `--${prefix}-${s}`);
 
 export const palettes: Palette[] = [
-  { name: "Indigo", role: "Marca / primario", tokens: scale("indigo", [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]) },
-  { name: "Gray", role: "Neutros: texto, bordes, superficies", tokens: scale("gray", [0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]) },
-  { name: "Green", role: "Éxito", tokens: scale("green", [50, 100, 300, 500, 600, 700, 900]) },
-  { name: "Amber", role: "Aviso", tokens: scale("amber", [50, 100, 300, 500, 600, 700, 900]) },
-  { name: "Red", role: "Peligro / error", tokens: scale("red", [50, 100, 300, 500, 600, 700, 900]) },
-  { name: "Sky", role: "Información", tokens: scale("sky", [50, 100, 300, 500, 600, 700, 900]) },
+  { name: "Indigo", role: "Brand / primary", tokens: scale("indigo", [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]) },
+  { name: "Gray", role: "Neutrals: text, borders, surfaces", tokens: scale("gray", [0, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]) },
+  { name: "Green", role: "Success", tokens: scale("green", [50, 100, 300, 500, 600, 700, 900]) },
+  { name: "Amber", role: "Warning", tokens: scale("amber", [50, 100, 300, 500, 600, 700, 900]) },
+  { name: "Red", role: "Danger / error", tokens: scale("red", [50, 100, 300, 500, 600, 700, 900]) },
+  { name: "Sky", role: "Info", tokens: scale("sky", [50, 100, 300, 500, 600, 700, 900]) },
 ];
 
 export const semanticColors: TokenGroup[] = [
   {
-    group: "Fondos y superficies",
+    group: "Backgrounds and surfaces",
     tokens: [
-      ["--color-bg", "Fondo de la página"],
-      ["--color-bg-subtle", "Secciones alternas, filas cebra"],
-      ["--color-surface", "Tarjetas, paneles, inputs"],
-      ["--color-surface-raised", "Popovers, menús, diálogos"],
-      ["--color-surface-sunken", "Zonas hundidas, bloques de código"],
-      ["--color-overlay", "Fondo detrás de los modales"],
+      ["--color-bg", "Page background"],
+      ["--color-bg-subtle", "Alternate sections, zebra rows"],
+      ["--color-surface", "Cards, panels, inputs"],
+      ["--color-surface-raised", "Popovers, menus, dialogs"],
+      ["--color-surface-sunken", "Sunken areas, code blocks"],
+      ["--color-overlay", "Backdrop behind modals"],
     ],
   },
   {
-    group: "Texto",
+    group: "Text",
     tokens: [
-      ["--color-text", "Texto principal"],
-      ["--color-text-muted", "Texto secundario, etiquetas"],
-      ["--color-text-subtle", "Placeholders, ayudas"],
-      ["--color-text-disabled", "Texto deshabilitado"],
-      ["--color-text-inverse", "Texto sobre superficies invertidas"],
-      ["--color-text-on-primary", "Texto sobre fondo primario"],
-      ["--color-text-on-overlay", "Texto sobre overlays oscuros (badges sobre imágenes)"],
+      ["--color-text", "Primary text"],
+      ["--color-text-muted", "Secondary text, labels"],
+      ["--color-text-subtle", "Placeholders, hints"],
+      ["--color-text-disabled", "Disabled text"],
+      ["--color-text-inverse", "Text on inverted surfaces"],
+      ["--color-text-on-primary", "Text on primary background"],
+      ["--color-text-on-overlay", "Text on dark overlays (badges on images)"],
     ],
   },
   {
-    group: "Bordes y foco",
+    group: "Borders and focus",
     tokens: [
-      ["--color-border", "Separadores, bordes de tarjeta"],
-      ["--color-border-strong", "Bordes de inputs, énfasis"],
-      ["--color-focus-ring", "Contorno de foco de teclado"],
+      ["--color-border", "Dividers, card borders"],
+      ["--color-border-strong", "Input borders, emphasis"],
+      ["--color-focus-ring", "Keyboard focus outline"],
     ],
   },
   {
-    group: "Primario",
+    group: "Primary",
     tokens: [
-      ["--color-primary", "Acciones principales, estado seleccionado"],
-      ["--color-primary-hover", "Hover sobre primario"],
-      ["--color-primary-active", "Primario pulsado"],
-      ["--color-primary-subtle", "Filas seleccionadas, resaltados suaves"],
-      ["--color-primary-text", "Enlaces, texto primario sobre fondo neutro"],
+      ["--color-primary", "Main actions, selected state"],
+      ["--color-primary-hover", "Hover on primary"],
+      ["--color-primary-active", "Pressed primary"],
+      ["--color-primary-subtle", "Selected rows, soft highlights"],
+      ["--color-primary-text", "Links, primary text on neutral background"],
     ],
   },
   {
-    group: "Neutro interactivo",
+    group: "Interactive neutral",
     tokens: [
-      ["--color-neutral", "Botones secundarios, chips"],
-      ["--color-neutral-hover", "Hover sobre neutro"],
-      ["--color-neutral-active", "Neutro pulsado"],
+      ["--color-neutral", "Secondary buttons, chips"],
+      ["--color-neutral-hover", "Hover on neutral"],
+      ["--color-neutral-active", "Pressed neutral"],
     ],
   },
   {
-    group: "Estados",
+    group: "States",
     tokens: [
-      ["--color-success", "Éxito sólido"],
-      ["--color-success-subtle", "Fondo de éxito"],
-      ["--color-success-text", "Texto de éxito"],
-      ["--color-warning", "Aviso sólido"],
-      ["--color-warning-subtle", "Fondo de aviso"],
-      ["--color-warning-text", "Texto de aviso"],
-      ["--color-danger", "Peligro sólido, acciones destructivas"],
-      ["--color-danger-subtle", "Fondo de peligro"],
-      ["--color-danger-text", "Mensajes de error"],
-      ["--color-info", "Información sólido"],
-      ["--color-info-subtle", "Fondo de información"],
-      ["--color-info-text", "Texto de información"],
+      ["--color-success", "Solid success"],
+      ["--color-success-subtle", "Success background"],
+      ["--color-success-text", "Success text"],
+      ["--color-warning", "Solid warning"],
+      ["--color-warning-subtle", "Warning background"],
+      ["--color-warning-text", "Warning text"],
+      ["--color-danger", "Solid danger, destructive actions"],
+      ["--color-danger-subtle", "Danger background"],
+      ["--color-danger-text", "Error messages"],
+      ["--color-info", "Solid info"],
+      ["--color-info-subtle", "Info background"],
+      ["--color-info-text", "Info text"],
     ],
   },
 ];
 
 export const spacing: TokenEntry[] = [
-  ["--space-0", "Sin espacio"],
-  ["--space-px", "Línea fina"],
-  ["--space-1", "Separación de iconos, espacio en línea ajustado"],
-  ["--space-2", "Separación entre elementos relacionados"],
-  ["--space-3", "Padding de controles pequeños"],
-  ["--space-4", "Padding / separación por defecto"],
-  ["--space-5", "Padding de controles grandes"],
-  ["--space-6", "Padding de tarjetas, separación de secciones"],
-  ["--space-8", "Separación entre bloques"],
-  ["--space-10", "Separación grande de layout"],
-  ["--space-12", "Espaciado de secciones"],
-  ["--space-16", "Espaciado a nivel de página"],
+  ["--space-0", "No space"],
+  ["--space-px", "Hairline"],
+  ["--space-1", "Icon gaps, tight inline spacing"],
+  ["--space-2", "Gap between related elements"],
+  ["--space-3", "Small control padding"],
+  ["--space-4", "Default padding / gap"],
+  ["--space-5", "Large control padding"],
+  ["--space-6", "Card padding, section gaps"],
+  ["--space-8", "Gap between blocks"],
+  ["--space-10", "Large layout gap"],
+  ["--space-12", "Section spacing"],
+  ["--space-16", "Page-level spacing"],
 ];
 
 export const fontFamilies: TokenEntry[] = [
-  ["--font-sans", "Interfaz y texto"],
-  ["--font-mono", "Código, números en tablas, terminales"],
+  ["--font-sans", "Interface and text"],
+  ["--font-mono", "Code, numbers in tables, terminals"],
 ];
 
 export const fontSizes: TokenEntry[] = [
-  ["--font-size-xs", "Pies, badges"],
-  ["--font-size-sm", "Texto secundario, UI densa"],
-  ["--font-size-md", "Cuerpo (base)"],
-  ["--font-size-lg", "Entradilla"],
+  ["--font-size-xs", "Footers, badges"],
+  ["--font-size-sm", "Secondary text, dense UI"],
+  ["--font-size-md", "Body (base)"],
+  ["--font-size-lg", "Lead paragraph"],
   ["--font-size-xl", "h4"],
   ["--font-size-2xl", "h3"],
   ["--font-size-3xl", "h2"],
@@ -130,71 +130,71 @@ export const fontSizes: TokenEntry[] = [
 ];
 
 export const fontWeights: TokenEntry[] = [
-  ["--font-weight-regular", "Cuerpo"],
-  ["--font-weight-medium", "Botones, etiquetas"],
-  ["--font-weight-semibold", "Títulos"],
-  ["--font-weight-bold", "Énfasis fuerte"],
+  ["--font-weight-regular", "Body"],
+  ["--font-weight-medium", "Buttons, labels"],
+  ["--font-weight-semibold", "Headings"],
+  ["--font-weight-bold", "Strong emphasis"],
 ];
 
 export const lineHeights: TokenEntry[] = [
-  ["--line-height-tight", "Títulos"],
-  ["--line-height-normal", "Cuerpo"],
-  ["--line-height-relaxed", "Lectura larga"],
+  ["--line-height-tight", "Headings"],
+  ["--line-height-normal", "Body"],
+  ["--line-height-relaxed", "Long-form reading"],
 ];
 
 export const radii: TokenEntry[] = [
-  ["--radius-none", "Tablas, a sangre"],
-  ["--radius-sm", "Etiquetas, elementos pequeños"],
-  ["--radius-md", "Botones, inputs"],
-  ["--radius-lg", "Tarjetas, paneles"],
-  ["--radius-xl", "Diálogos, superficies grandes"],
-  ["--radius-full", "Píldoras, avatares, puntos"],
+  ["--radius-none", "Tables, full-bleed"],
+  ["--radius-sm", "Tags, small elements"],
+  ["--radius-md", "Buttons, inputs"],
+  ["--radius-lg", "Cards, panels"],
+  ["--radius-xl", "Dialogs, large surfaces"],
+  ["--radius-full", "Pills, avatars, dots"],
 ];
 
 export const borderWidths: TokenEntry[] = [
-  ["--border-width-1", "Bordes por defecto"],
-  ["--border-width-2", "Énfasis, anillo de foco, zonas de drop"],
+  ["--border-width-1", "Default borders"],
+  ["--border-width-2", "Emphasis, focus ring, drop zones"],
 ];
 
 export const shadows: TokenEntry[] = [
-  ["--shadow-sm", "Elevación sutil: inputs, tarjetas en reposo"],
-  ["--shadow-md", "Tarjetas en hover, desplegables"],
-  ["--shadow-lg", "Popovers, paneles flotantes"],
-  ["--shadow-xl", "Modales, diálogos"],
+  ["--shadow-sm", "Subtle elevation: inputs, resting cards"],
+  ["--shadow-md", "Hovered cards, dropdowns"],
+  ["--shadow-lg", "Popovers, floating panels"],
+  ["--shadow-xl", "Modals, dialogs"],
 ];
 
 export const durations: TokenEntry[] = [
-  ["--duration-instant", "Sin animación"],
-  ["--duration-fast", "Hover, cambios de color"],
-  ["--duration-normal", "Toggles, movimientos pequeños"],
-  ["--duration-slow", "Paneles, slides"],
-  ["--duration-slower", "Transiciones grandes"],
+  ["--duration-instant", "No animation"],
+  ["--duration-fast", "Hover, color changes"],
+  ["--duration-normal", "Toggles, small movements"],
+  ["--duration-slow", "Panels, slides"],
+  ["--duration-slower", "Large transitions"],
 ];
 
 export const easings: TokenEntry[] = [
-  ["--easing-standard", "Por defecto en casi todas las transiciones"],
-  ["--easing-in", "Elementos que salen de pantalla"],
-  ["--easing-out", "Elementos que entran en pantalla"],
+  ["--easing-standard", "Default for almost every transition"],
+  ["--easing-in", "Elements leaving the screen"],
+  ["--easing-out", "Elements entering the screen"],
 ];
 
 export const zIndices: TokenEntry[] = [
-  ["--z-base", "Capa por defecto"],
-  ["--z-raised", "Ligeramente por encima de sus hermanos"],
-  ["--z-dropdown", "Menús, selects"],
-  ["--z-sticky", "Cabeceras fijas"],
-  ["--z-overlay", "Fondos de overlay"],
-  ["--z-modal", "Diálogos"],
-  ["--z-toast", "Notificaciones"],
+  ["--z-base", "Default layer"],
+  ["--z-raised", "Slightly above its siblings"],
+  ["--z-dropdown", "Menus, selects"],
+  ["--z-sticky", "Sticky headers"],
+  ["--z-overlay", "Overlay backdrops"],
+  ["--z-modal", "Dialogs"],
+  ["--z-toast", "Notifications"],
 ];
 
 export const controlSizes: TokenEntry[] = [
-  ["--control-height-sm", "Botones / inputs pequeños"],
-  ["--control-height-md", "Botones / inputs por defecto"],
-  ["--control-height-lg", "Botones / inputs grandes"],
-  ["--icon-size-sm", "Iconos en línea"],
-  ["--icon-size-md", "Iconos por defecto"],
-  ["--icon-size-lg", "Iconos destacados"],
-  ["--icon-size-xl", "Iconos ilustrativos (file input)"],
+  ["--control-height-sm", "Small buttons / inputs"],
+  ["--control-height-md", "Default buttons / inputs"],
+  ["--control-height-lg", "Large buttons / inputs"],
+  ["--icon-size-sm", "Inline icons"],
+  ["--icon-size-md", "Default icons"],
+  ["--icon-size-lg", "Featured icons"],
+  ["--icon-size-xl", "Illustrative icons (file input)"],
 ];
 
 /** Breakpoints cannot be CSS variables inside media queries, so they live here (and in docs). */

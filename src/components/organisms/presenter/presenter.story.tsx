@@ -9,7 +9,7 @@ export default {
 export const Slideshow = () => (
   <div>
     <h3>Presenter</h3>
-    <p>Presentación de slides con efecto 3D. Usa las flechas del teclado o haz clic en los laterales.</p>
+    <p>Slide presentation with a 3D effect. Use the arrow keys or click on the sides.</p>
     <Presenter slides={slides} height="400px" />
   </div>
 );

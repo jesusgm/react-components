@@ -49,7 +49,7 @@ function Presenter({ slides, height = "100vh" }: PresenterProps) {
 
   return (
     <div className="ds-presenter" style={{ height }}>
-      <button type="button" className="ds-presenter__changer ds-presenter__changer--prev" aria-label="Anterior" onClick={() => prev()} />
+      <button type="button" className="ds-presenter__changer ds-presenter__changer--prev" aria-label="Previous" onClick={() => prev()} />
       {slides.map((slide, index) => (
         <SimpleSlide
           key={index}
@@ -63,7 +63,7 @@ function Presenter({ slides, height = "100vh" }: PresenterProps) {
           <p>{slide.description}</p>
         </SimpleSlide>
       ))}
-      <button type="button" className="ds-presenter__changer ds-presenter__changer--next" aria-label="Siguiente" onClick={() => next()} />
+      <button type="button" className="ds-presenter__changer ds-presenter__changer--next" aria-label="Next" onClick={() => next()} />
       <div className="ds-presenter__progress">
         {currentPos + 1} / {slides.length}
       </div>

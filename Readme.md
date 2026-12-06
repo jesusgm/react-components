@@ -1,42 +1,42 @@
 # React components [![CI](https://github.com/jesusgm/react-components/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/jesusgm/react-components/actions/workflows/ci.yml)
 
-Librería de componentes React reutilizables, escrita en TypeScript y con un sistema de diseño propio (tokens CSS, tema claro y oscuro).
+A library of reusable React components, written in TypeScript, with its own design system (CSS tokens, light and dark theme).
 
-La documentación (Storybook, desplegada automáticamente con GitHub Actions) está accesible [aquí](https://jesusgm.github.io/react-components/).
+The documentation (Storybook, deployed automatically with GitHub Actions) is available [here](https://jesusgm.github.io/react-components/).
 
-## Instalación
+## Installation
 
 ```bash
 npm install @jesusgm/react-components
 ```
 
-Necesita `react` y `react-dom` 18 o 19. El resto de dependencias son **peer dependencies opcionales**: instala solo las de los componentes que uses (ver la tabla).
+It requires `react` and `react-dom` 18 or 19. Every other dependency is an **optional peer dependency**: install only the ones for the components you use (see the table).
 
-## Uso
+## Usage
 
 ```tsx
-// 1. Una sola vez, en la raíz de la app: normalize + tokens + estilos base.
-//    Sin esta hoja los componentes no tienen colores, espacios ni tipografía.
+// 1. Once, at the root of the app: normalize + tokens + base styles.
+//    Without this stylesheet the components have no colors, spacing or typography.
 import "@jesusgm/react-components/styles.css";
 
-// 2. Cada componente desde su propio punto de entrada. Su CSS se carga solo.
+// 2. Each component from its own entry point. Its CSS loads automatically.
 import Button from "@jesusgm/react-components/button";
 import Table, { type TableProps } from "@jesusgm/react-components/table";
 
 export default function App() {
-  return <Button variant="primary">Guardar</Button>;
+  return <Button variant="primary">Save</Button>;
 }
 ```
 
-También existe un barrel (`import { Button, Table } from "@jesusgm/react-components"`), pero **obliga a tener instaladas todas las peer dependencies opcionales**, porque el bundler resuelve todos los imports antes de descartar los que no se usan. Es mejor usar los puntos de entrada por componente.
+There is also a barrel (`import { Button, Table } from "@jesusgm/react-components"`), but it **requires every optional peer dependency to be installed**, because the bundler resolves all the imports before dropping the unused ones. Prefer the per-component entry points.
 
-Cada componente exporta los tipos de sus props (`ButtonProps`, `TableProps`…).
+Each component exports the types of its props (`ButtonProps`, `TableProps`…).
 
-Tema oscuro: `document.documentElement.dataset.theme = "dark"`. Si solo quieres las variables, sin normalize ni estilos base: `@jesusgm/react-components/tokens.css`.
+Dark theme: `document.documentElement.dataset.theme = "dark"`. If you only want the variables, without normalize or base styles: `@jesusgm/react-components/tokens.css`.
 
-### Componentes y dependencias
+### Components and dependencies
 
-| Import | Componente | Peer dependencies necesarias |
+| Import | Component | Required peer dependencies |
 | --- | --- | --- |
 | `/button` | Button | — |
 | `/icon` | Icon | `@fortawesome/fontawesome-free@^5`, `line-awesome`, `bootstrap-icons` |
@@ -56,56 +56,57 @@ Tema oscuro: `document.documentElement.dataset.theme = "dark"`. Si solo quieres 
 | `/table` | Table | — |
 | `/terminal` | Terminal | — |
 
-### Requisitos del proyecto que lo consume
+### Requirements for the consuming project
 
-- **Solo ESM**: no hay build CommonJS. Jest con su configuración por defecto (CJS) no puede importarlo; usa Vitest o configura Jest en modo ESM.
-- El bundler tiene que soportar `import "./x.css"` dentro de dependencias (Vite, Next.js, webpack con css-loader, Parcel…).
-- Si usas TypeScript con `Editor`, activa `skipLibCheck`: los tipos de ckeditor5 dan errores propios sin él.
+- **ESM only**: there is no CommonJS build. Jest with its default (CJS) configuration cannot import it; use Vitest or configure Jest in ESM mode.
+- The bundler must support `import "./x.css"` inside dependencies (Vite, Next.js, webpack with css-loader, Parcel…).
+- If you use TypeScript with `Editor`, enable `skipLibCheck`: the ckeditor5 types report their own errors without it.
 
-## Cambios respecto a la versión JS (breaking changes)
+## Changes from the JS version (breaking changes)
 
-- **Slider** ya no lleva imágenes incluidas: recibe la prop obligatoria `images: string[]`.
-- **FileInput** ya no devuelve `lastModifiedDate` en cada fichero (no es estándar); usa `lastModified`.
-- **Icon** con `font="bootstrap"` se pinta con la fuente de Bootstrap Icons (`<i class="bi bi-…">`) en vez de un `<img>` SVG: hereda el color del texto. Con `font="la"` ahora usa de verdad la fuente de Line Awesome (antes se pintaba con la de Font Awesome).
-- Se han eliminado `prop-types`: la validación de props la hace TypeScript.
+- **Slider** no longer ships with bundled images: it takes the required prop `images: string[]`.
+- **FileInput** no longer returns `lastModifiedDate` for each file (it is not standard); use `lastModified`.
+- **Icon** with `font="bootstrap"` is rendered with the Bootstrap Icons font (`<i class="bi bi-…">`) instead of an SVG `<img>`, so it inherits the text color. With `font="la"` it now really uses the Line Awesome font (it used to be rendered with Font Awesome).
+- `prop-types` has been removed: TypeScript validates the props.
+- All the built-in texts (default labels, `aria-label`s, pagination texts) are now in English.
 
-## Estructura
+## Structure
 
 ```
 src/
-├── design-system/     # Tokens (variables CSS), estilos base y documentación del DS
-│   ├── tokens.css     # Primitivos + semánticos, tema claro/oscuro
+├── design-system/     # Tokens (CSS variables), base styles and DS documentation
+│   ├── tokens.css     # Primitive + semantic tokens, light/dark theme
 │   ├── base.css
-│   ├── index.css      # Punto de entrada: normalize + tokens + base  → dist/styles.css
-│   └── docs/          # Páginas MDX de Storybook (Introduction, Design System/*)
-└── components/        # Organizados con Atomic Design
+│   ├── index.css      # Entry point: normalize + tokens + base  → dist/styles.css
+│   └── docs/          # Storybook MDX pages (Introduction, Design System/*)
+└── components/        # Organized following Atomic Design
     ├── atoms/
     ├── molecules/
     ├── organisms/
-    ├── entries.json   # Puntos de entrada públicos (subpath → carpeta)
-    └── index.ts       # Barrel: exporta todos los componentes y sus tipos
+    ├── entries.json   # Public entry points (subpath → folder)
+    └── index.ts       # Barrel: exports every component and its types
 ```
 
-Para añadir un componente público: crea su carpeta con `index.tsx`, añádelo a `src/components/index.ts`, a `src/components/entries.json` y a `exports` en `package.json`.
+To add a public component: create its folder with `index.tsx`, and add it to `src/components/index.ts`, to `src/components/entries.json` and to `exports` in `package.json`.
 
 ## Scripts
 
-| Script | Descripción |
+| Script | Description |
 | --- | --- |
-| `npm run dev` | App de demo con Vite |
-| `npm run build` | Build de la librería en `dist/` (JS ESM + `.d.ts` + CSS por componente) |
-| `npm run build:demo` | Build de la app de demo en `demo-dist/` |
-| `npm run typecheck` | Comprobación de tipos |
-| `npm test` | Tests con Vitest |
-| `npm run lint:pkg` | Valida el `package.json` publicado con publint |
-| `npm run storybook:dev` | Storybook en local (puerto 6006) |
-| `npm run storybook:build` | Build estático de Storybook en `storybook-static/` |
+| `npm run dev` | Demo app with Vite |
+| `npm run build` | Library build in `dist/` (ESM JS + `.d.ts` + per-component CSS) |
+| `npm run build:demo` | Demo app build in `demo-dist/` |
+| `npm run typecheck` | Type checking |
+| `npm test` | Tests with Vitest |
+| `npm run lint:pkg` | Validates the published `package.json` with publint |
+| `npm run storybook:dev` | Local Storybook (port 6006) |
+| `npm run storybook:build` | Static Storybook build in `storybook-static/` |
 
-## Publicar
+## Publishing
 
 ```bash
-npm run build && npm pack --dry-run   # revisa qué ficheros se publican
-npm publish                           # prepublishOnly ejecuta typecheck, tests, build y publint
+npm run build && npm pack --dry-run   # check which files get published
+npm publish                           # prepublishOnly runs typecheck, tests, build and publint
 ```
 
-`publishConfig` ya publica el paquete con scope como público. Si más adelante publicas desde GitHub Actions (trusted publishing con OIDC), añade `--provenance` para firmar el origen del paquete.
+`publishConfig` already publishes the scoped package as public. If you later publish from GitHub Actions (trusted publishing with OIDC), add `--provenance` to sign the package origin.

@@ -10,7 +10,7 @@ export const MultipleSeries = () => (
     datasets={[
       { label: "2025", data: [12, 19, 14, 22] },
       { label: "2026", data: [16, 21, 18, 27] },
-      { label: "Objetivo", data: [15, 20, 20, 25] },
+      { label: "Target", data: [15, 20, 20, 25] },
     ]}
   />
 );

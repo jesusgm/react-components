@@ -6,27 +6,27 @@ import { fontFamilies, fontSizes, fontWeights, lineHeights } from "../../tokens"
 
 # Typography
 
-Se usan fuentes del sistema, que no hay que descargar y se ven nativas en cada plataforma.
+System fonts are used: there is nothing to download and they look native on every platform.
 
-## Familias
+## Families
 
 <FontFamilies tokens={fontFamilies} />
 
-## Tamaños
+## Sizes
 
-Escala en `rem`: respeta el tamaño de letra que el usuario configura en el navegador. La base es `--font-size-md` (16 px).
+A `rem` scale: it respects the font size the user sets in the browser. The base is `--font-size-md` (16 px).
 
 <TypeScale tokens={fontSizes} />
 
-## Pesos
+## Weights
 
 <FontWeights tokens={fontWeights} />
 
-## Interlineado
+## Line heights
 
 <LineHeights tokens={lineHeights} />
 
-## Títulos por defecto
+## Default headings
 
-`base.css` asigna `h1`…`h6` a la escala: `h1 → 4xl`, `h2 → 3xl`, `h3 → 2xl`, `h4 → xl`, `h5 → lg`, `h6 → md`,
-con `--font-weight-semibold` y `--line-height-tight`.
+`base.css` maps `h1`…`h6` to the scale: `h1 → 4xl`, `h2 → 3xl`, `h3 → 2xl`, `h4 → xl`, `h5 → lg`, `h6 → md`,
+with `--font-weight-semibold` and `--line-height-tight`.

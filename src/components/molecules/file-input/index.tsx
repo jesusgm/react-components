@@ -121,7 +121,7 @@ class FileInput extends Component<FileInputProps, FileInputState> {
   }
 
   render() {
-    const { name, label = "Arrastra ficheros aquí o haz clic para seleccionarlos" } = this.props;
+    const { name, label = "Drag files here or click to select them" } = this.props;
     const { fileList } = this.state;
 
     return (

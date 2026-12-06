@@ -65,9 +65,9 @@ class BinaryClock extends Component<Record<string, never>, BinaryClockState> {
     const { hours, minutes, seconds } = this.state;
     return (
       <div className="ds-binary-clock" role="timer" aria-label={`${pad(hours)}:${pad(minutes)}:${pad(seconds)}`}>
-        {this.renderBinary("Horas", hours)}
-        {this.renderBinary("Minutos", minutes)}
-        {this.renderBinary("Segundos", seconds)}
+        {this.renderBinary("Hours", hours)}
+        {this.renderBinary("Minutes", minutes)}
+        {this.renderBinary("Seconds", seconds)}
       </div>
     );
   }
