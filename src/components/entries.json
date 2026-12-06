@@ -1,0 +1,19 @@
+{
+  "button": "atoms/button",
+  "icon": "atoms/icon",
+  "code-highlighter": "atoms/code-highlighter",
+  "video-player": "atoms/video-player",
+  "binary-clock": "molecules/binary-clock",
+  "chart": "molecules/chart",
+  "conflict-resolver": "molecules/conflict-resolver",
+  "dropable-list": "molecules/dropable-list",
+  "file-input": "molecules/file-input",
+  "list": "molecules/list",
+  "tag-cloud": "molecules/tag-cloud",
+  "virtualized-list": "molecules/virtualized-list",
+  "editor": "organisms/editor",
+  "presenter": "organisms/presenter",
+  "slider": "organisms/slider",
+  "table": "organisms/table",
+  "terminal": "organisms/terminal"
+}
