@@ -1,0 +1,99 @@
+.ds-switch {
+  --ds-switch-height: var(--space-5);
+  --ds-switch-width: var(--space-8);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ds-switch--sm {
+  --ds-switch-height: var(--space-4);
+  --ds-switch-width: var(--space-6);
+  font-size: var(--font-size-xs);
+}
+
+.ds-switch__control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--ds-switch-width);
+  height: var(--ds-switch-height);
+}
+
+.ds-switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ds-switch__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  pointer-events: none;
+  transition: background-color var(--duration-normal) var(--easing-standard);
+}
+
+.ds-switch__thumb {
+  position: absolute;
+  top: calc(var(--space-px) * 2);
+  left: calc(var(--space-px) * 2);
+  width: calc(var(--ds-switch-height) - var(--space-px) * 4);
+  height: calc(var(--ds-switch-height) - var(--space-px) * 4);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--duration-normal) var(--easing-standard);
+}
+
+.ds-switch:hover .ds-switch__input:not(:disabled):not(:checked) + .ds-switch__track {
+  background: var(--color-text-subtle);
+}
+
+.ds-switch__input:checked + .ds-switch__track {
+  background: var(--color-primary);
+}
+
+.ds-switch:hover .ds-switch__input:not(:disabled):checked + .ds-switch__track {
+  background: var(--color-primary-hover);
+}
+
+.ds-switch__input:checked + .ds-switch__track .ds-switch__thumb {
+  transform: translateX(calc(var(--ds-switch-width) - var(--ds-switch-height)));
+}
+
+.ds-switch__input:focus-visible + .ds-switch__track {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-switch--disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-switch--disabled .ds-switch__track {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-switch__track,
+  .ds-switch__thumb {
+    transition: none;
+  }
+}
+
+.ds-switch--invalid .ds-switch__track {
+  box-shadow: 0 0 0 var(--border-width-2) var(--color-danger);
+}

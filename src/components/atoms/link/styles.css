@@ -1,0 +1,54 @@
+.ds-link {
+  color: var(--color-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-link:hover {
+  color: var(--color-primary-hover);
+}
+
+.ds-link:focus-visible {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-link--subtle {
+  color: inherit;
+}
+
+.ds-link--subtle:hover {
+  color: var(--color-primary-text);
+}
+
+.ds-link--standalone {
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.ds-link--standalone:hover {
+  text-decoration: underline;
+}
+
+.ds-link__icon {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: var(--space-1);
+  vertical-align: -0.05em;
+}
+
+.ds-link__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

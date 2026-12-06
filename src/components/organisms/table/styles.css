@@ -48,6 +48,7 @@
 .ds-table__pagination {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--space-4);
   color: var(--color-text-muted);
@@ -60,16 +61,6 @@
   gap: var(--space-2);
 }
 
-.ds-table__page-size select {
-  height: var(--control-height-sm);
-  padding: 0 var(--space-2);
-  border: var(--border-width-1) solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-
 .ds-table__page-nav {
-  display: inline-flex;
-  gap: var(--space-1);
+  margin-left: auto;
 }

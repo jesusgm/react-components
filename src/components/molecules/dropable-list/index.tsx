@@ -17,9 +17,11 @@ export interface DropableListProps {
   value?: DropableItem[];
   /** Text shown while the list is empty */
   emptyText?: string;
+  /** Text of each item's remove button. Default "Remove" */
+  removeLabel?: string;
 }
 
-function DropableList({ types = [], value, emptyText = "Drag items here" }: DropableListProps) {
+function DropableList({ types = [], value, emptyText = "Drag items here", removeLabel = "Remove" }: DropableListProps) {
   const [list, setList] = useState<DropableItem[]>(value ? value : []);
   const [over, setOver] = useState(false);
 
@@ -56,8 +58,12 @@ function DropableList({ types = [], value, emptyText = "Drag items here" }: Drop
         {list.map((listItem, pos) => (
           <li key={`${listItem.id}-${pos}`} className="ds-dropable-list__item">
             <span>{listItem.name}</span>
-            <Button variant="ghost" size="sm" onClick={() => remove(pos)}>
-              Eliminar
+            <Button variant="ghost" size="sm" aria-label={
+                typeof listItem.name === "string" || typeof listItem.name === "number"
+                  ? `${removeLabel} ${listItem.name}`
+                  : undefined
+              } onClick={() => remove(pos)}>
+              {removeLabel}
             </Button>
           </li>
         ))}

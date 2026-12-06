@@ -16,6 +16,7 @@ npx vitest run -t "renders"            # tests by name
 npm run build                # library build in dist/
 npm run lint:pkg             # publint over the published package
 npm run build:demo           # demo build in demo-dist/
+npm run test:keyboard        # real-browser keyboard checks (needs `npm run storybook:build` and a local Chrome)
 ```
 
 CI (`.github/workflows/ci.yml`) runs `typecheck`, `test`, `build`, `lint:pkg` and `build:demo`. On `master` it also deploys Storybook to GitHub Pages. ESLint and Prettier are not configured.
@@ -49,15 +50,23 @@ If the component needs a third-party dependency, add it as an **optional peer de
 - CSS classes use the `ds-` prefix with BEM naming (`ds-button`, `ds-button--sm`, `ds-button--full`).
 - Props extend the native HTML attributes of the element (e.g. `ButtonHTMLAttributes<HTMLButtonElement>`) and are documented with JSDoc, which Storybook displays.
 - All user-facing text (default labels, `aria-label`s, stories, docs) is written in English.
-- Some components inherited from the JS version are still class components (Table, Slider, FileInput, BinaryClock). New ones are written as function components.
+- Some components inherited from the JS version are still class components (Table, FileInput, BinaryClock). New ones are written as function components.
 - `tsconfig` is strict, with `verbatimModuleSyntax`: type-only imports must use `import type`.
 
 ### Storybook
 - Stories live next to the component as `<name>.story.tsx`, titled `Atoms|Molecules|Organisms/<Name>`. The reference pattern is `atoms/button/button.story.tsx`.
 - `.storybook/preview.ts` loads `design-system/index.css` and adds a theme selector (light or dark) that sets `data-theme` on `<html>`. The sidebar order is defined there.
 
+### Shared infrastructure
+- `src/components/utils/cx.ts` (class names), `utils/portal` (Portal), `utils/theme-provider` (ThemeProvider + `useTheme`).
+- `src/components/hooks`: `useControllableState` (controlled/uncontrolled props), `useClickOutside`, `useFocusTrap`.
+- Floating UI: `molecules/popover/positioning.ts` (internal: `computePosition`, position hook, `mergeRefs`) is shared by Popover, Tooltip, DropdownMenu, Combobox and DatePicker. Dialogs share `organisms/modal/dialog-base.tsx` (Modal, Drawer, CommandPalette).
+- Layering: floating layers use `--z-popover` (above `--z-modal`) so they work inside dialogs. Nested widgets handle Escape in the capture phase and call `preventDefault()`; `dialog-base` ignores an Escape that is already `defaultPrevented`.
+
 ### Tests
-There is currently only `src/App.test.tsx`, a smoke test of the demo with Vitest and Testing Library on jsdom. New tests go next to the code as `*.test.tsx`.
+- Each component has `<name>.test.tsx` next to it (Vitest + Testing Library on jsdom; `@testing-library/user-event` and jest-dom are NOT installed: use `fireEvent` and plain `expect`).
+- `src/stories.test.tsx` renders every story (via `composeStories`) in the light and dark themes and fails on any `console.error`. Chart and Editor stories are skipped because their dependencies need a real browser.
+- `scripts/keyboard-check.mjs` (`npm run test:keyboard`) drives headless Chrome over the DevTools Protocol against the built Storybook, presses real keys in both themes and checks focus/ARIA. It catches what jsdom cannot, e.g. browsers refusing to focus `visibility: hidden` elements (floating panels are hidden with `opacity: 0` while they are measured for that reason).
 
 ## Pending work
 `TODO.md` holds the prioritized list of missing components and the "definition of done" for each one. Tick a component off there when you complete it.

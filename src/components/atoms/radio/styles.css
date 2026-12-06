@@ -1,0 +1,110 @@
+.ds-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.ds-radio__control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.ds-radio__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.ds-radio__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  pointer-events: none;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-radio__circle::after {
+  content: "";
+  width: 50%;
+  height: 50%;
+  border-radius: var(--radius-full);
+  background: var(--color-text-on-primary);
+  transform: scale(0);
+  transition: transform var(--duration-fast) var(--easing-out);
+}
+
+.ds-radio:hover .ds-radio__input:not(:disabled) + .ds-radio__circle {
+  border-color: var(--color-primary);
+}
+
+.ds-radio__input:checked + .ds-radio__circle {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.ds-radio__input:checked + .ds-radio__circle::after {
+  transform: scale(1);
+}
+
+.ds-radio__input:focus-visible + .ds-radio__circle {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-radio--invalid .ds-radio__circle,
+.ds-radio--invalid:hover .ds-radio__input:not(:disabled) + .ds-radio__circle {
+  border-color: var(--color-danger);
+}
+
+.ds-radio--disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-radio--disabled .ds-radio__circle {
+  opacity: 0.5;
+}
+
+/* Group */
+.ds-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+}
+
+.ds-radio-group__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.ds-radio-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ds-radio-group--horizontal .ds-radio-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}

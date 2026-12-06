@@ -1,0 +1,43 @@
+.ds-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-family: var(--font-sans);
+}
+
+.ds-form-field__label {
+  margin-bottom: var(--space-1);
+}
+
+.ds-form-field__control {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-form-field__control > * {
+  align-self: flex-start;
+}
+
+.ds-form-field__helper,
+.ds-form-field__error {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+}
+
+.ds-form-field__helper {
+  color: var(--color-text-muted);
+}
+
+.ds-form-field__error {
+  color: var(--color-danger-text);
+}
+
+.ds-form-field__error:empty {
+  /* Kept in the DOM (empty) so the live region exists before a message appears */
+  margin-top: calc(-1 * var(--space-1));
+}
+
+.ds-form-field--disabled .ds-form-field__helper {
+  color: var(--color-text-disabled);
+}

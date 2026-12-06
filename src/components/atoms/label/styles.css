@@ -1,0 +1,19 @@
+.ds-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+}
+
+.ds-label__required {
+  color: var(--color-danger-text);
+}
+
+.ds-label--disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}

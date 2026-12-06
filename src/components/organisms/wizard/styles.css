@@ -1,0 +1,160 @@
+.ds-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+.ds-wizard__steps {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-wizard__step {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ds-wizard__step:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: var(--border-width-2);
+  min-width: var(--space-4);
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
+
+.ds-wizard__step--completed:not(:last-child)::after {
+  background: var(--color-primary);
+}
+
+.ds-wizard__step-button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ds-wizard__step-button:disabled {
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}
+
+.ds-wizard__step-button:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.ds-wizard__step-button:focus-visible,
+.ds-wizard__panel:focus-visible {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-wizard__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  border: var(--border-width-2) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-wizard__step--active .ds-wizard__step-button {
+  color: var(--color-text);
+}
+
+.ds-wizard__step--active .ds-wizard__marker {
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.ds-wizard__step--completed .ds-wizard__marker {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.ds-wizard__step-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ds-wizard__step-title {
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-wizard__step-description {
+  overflow: hidden;
+  color: var(--color-text-subtle);
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-wizard__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ds-wizard__panel {
+  padding: var(--space-6);
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.ds-wizard__title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.ds-wizard__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+@media (max-width: 767.98px) {
+  .ds-wizard__step-text {
+    display: none;
+  }
+
+  .ds-wizard__step--active .ds-wizard__step-text {
+    display: flex;
+  }
+}

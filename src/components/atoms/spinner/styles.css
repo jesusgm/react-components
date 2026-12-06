@@ -1,0 +1,51 @@
+.ds-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.ds-spinner__circle {
+  display: block;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  border: var(--border-width-2) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--radius-full);
+  animation: ds-spinner-rotate 0.75s linear infinite;
+}
+
+.ds-spinner--sm .ds-spinner__circle {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.ds-spinner--lg .ds-spinner__circle {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+}
+
+.ds-spinner__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes ds-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-spinner__circle {
+    animation-duration: 2s;
+  }
+}

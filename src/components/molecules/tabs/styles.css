@@ -1,0 +1,87 @@
+.ds-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-tabs--vertical {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.ds-tabs__list {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: var(--border-width-1) solid var(--color-border);
+}
+
+.ds-tabs--vertical .ds-tabs__list {
+  flex-direction: column;
+  flex-shrink: 0;
+  border-bottom: 0;
+  border-right: var(--border-width-1) solid var(--color-border);
+}
+
+.ds-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--control-height-md);
+  padding: 0 var(--control-padding-x-md);
+  margin-bottom: calc(var(--border-width-1) * -1);
+  border: 0;
+  border-bottom: var(--border-width-2) solid transparent;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard);
+}
+
+.ds-tabs--vertical .ds-tabs__tab {
+  justify-content: flex-start;
+  margin-bottom: 0;
+  margin-right: calc(var(--border-width-1) * -1);
+  border-bottom: 0;
+  border-right: var(--border-width-2) solid transparent;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.ds-tabs__tab:hover:not(:disabled) {
+  background: var(--color-neutral);
+  color: var(--color-text);
+}
+
+.ds-tabs__tab--selected {
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
+}
+
+.ds-tabs__tab:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.ds-tabs__tab:focus-visible,
+.ds-tabs__panel:focus-visible {
+  outline: var(--border-width-2) solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.ds-tabs__panel {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}

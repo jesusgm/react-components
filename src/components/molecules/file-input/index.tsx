@@ -157,7 +157,7 @@ class FileInput extends Component<FileInputProps, FileInputState> {
                 <button
                   type="button"
                   className="ds-file-input__remove"
-                  aria-label={`Quitar ${file.name}`}
+                  aria-label={`Remove ${file.name}`}
                   onClick={() =>
                     this.setState((prevState) => ({
                       fileList: prevState.fileList.filter((_f, fi) => i !== fi),
