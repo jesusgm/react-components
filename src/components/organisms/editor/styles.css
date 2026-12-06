@@ -1,0 +1,61 @@
+/*
+ * CKEditor 5 is themed through its own CSS variables, mapped here to design tokens.
+ * They are set on :root because CKEditor renders panels (dropdowns, balloons) outside the editor.
+ * This file is imported after ckeditor5.css so these values win.
+ */
+:root {
+  --ck-font-face: var(--font-sans);
+  --ck-font-size-base: var(--font-size-sm);
+  --ck-border-radius: var(--radius-md);
+
+  --ck-color-base-foreground: var(--color-bg-subtle);
+  --ck-color-base-background: var(--color-surface);
+  --ck-color-base-border: var(--color-border-strong);
+  --ck-color-base-action: var(--color-success);
+  --ck-color-base-focus: var(--color-focus-ring);
+  --ck-color-base-text: var(--color-text);
+  --ck-color-base-active: var(--color-primary);
+  --ck-color-base-active-focus: var(--color-primary-hover);
+  --ck-color-base-error: var(--color-danger);
+  --ck-color-text: var(--color-text);
+  --ck-color-shadow-drop: rgb(0 0 0 / 0.15);
+  --ck-color-focus-border: var(--color-focus-ring);
+
+  --ck-color-toolbar-background: var(--color-bg-subtle);
+  --ck-color-toolbar-border: var(--color-border-strong);
+  --ck-color-panel-background: var(--color-surface-raised);
+  --ck-color-panel-border: var(--color-border);
+  --ck-color-dropdown-panel-background: var(--color-surface-raised);
+  --ck-color-dropdown-panel-border: var(--color-border);
+  --ck-color-input-background: var(--color-surface);
+  --ck-color-input-border: var(--color-border-strong);
+  --ck-color-input-text: var(--color-text);
+  --ck-color-labeled-field-label-background: var(--color-surface-raised);
+  --ck-color-list-background: var(--color-surface-raised);
+  --ck-color-list-button-hover-background: var(--color-neutral);
+  --ck-color-list-button-on-background: var(--color-primary);
+  --ck-color-list-button-on-text: var(--color-text-on-primary);
+
+  --ck-color-button-default-background: transparent;
+  --ck-color-button-default-hover-background: var(--color-neutral);
+  --ck-color-button-default-active-background: var(--color-neutral-hover);
+  --ck-color-button-on-background: var(--color-primary-subtle);
+  --ck-color-button-on-hover-background: var(--color-neutral-hover);
+  --ck-color-button-on-color: var(--color-primary-text);
+  --ck-color-button-action-background: var(--color-primary);
+  --ck-color-button-action-hover-background: var(--color-primary-hover);
+  --ck-color-button-action-text: var(--color-text-on-primary);
+
+  --ck-color-link-default: var(--color-primary-text);
+  --ck-color-tooltip-background: var(--color-text);
+  --ck-color-tooltip-text: var(--color-text-inverse);
+}
+
+.ds-editor .ck.ck-editor__main > .ck-editor__editable {
+  min-height: 300px;
+  padding: 0 var(--space-4);
+}
+
+.ds-editor .ck.ck-editor__main > .ck-editor__editable:not(.ck-focused) {
+  border-color: var(--color-border-strong);
+}

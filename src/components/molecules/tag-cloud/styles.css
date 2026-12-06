@@ -1,0 +1,25 @@
+.ds-tag-cloud {
+  min-height: 300px;
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.ds-tag-cloud__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-5);
+  width: 100%;
+  min-height: 300px;
+  padding: var(--space-4);
+  font-family: var(--font-sans);
+}
+
+.ds-tag-cloud__tag {
+  display: inline-block;
+  line-height: var(--line-height-tight);
+  transition: color var(--duration-slower) var(--easing-standard),
+    transform var(--duration-slower) var(--easing-standard);
+}

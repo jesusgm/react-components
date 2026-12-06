@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Slide 1",
+    "description": "Lorem ipsum dolor set amet",
+    "bgColor": "var(--color-primary)",
+    "color": "var(--color-text-on-primary)"
+  },
+  {
+    "title": "Slide 2",
+    "description": "Lorem ipsum dolor set amet",
+    "bgColor": "var(--color-surface-sunken)",
+    "color": "var(--color-text)"
+  },
+  {
+    "title": "Slide 3",
+    "description": "Lorem ipsum dolor set amet",
+    "bgColor": "var(--color-info-subtle)",
+    "color": "var(--color-info-text)"
+  },
+  {
+    "title": "Slide 4",
+    "description": "Lorem ipsum dolor set amet",
+    "bgColor": "var(--color-success-subtle)",
+    "color": "var(--color-success-text)"
+  },
+  {
+    "title": "Slide 5",
+    "description": "Lorem ipsum dolor set amet",
+    "bgColor": "var(--color-warning-subtle)",
+    "color": "var(--color-warning-text)"
+  },
+  {
+    "title": "Slide 6",
+    "description": "Lorem ipsum dolor set amet",
+    "bgColor": "var(--color-danger-subtle)",
+    "color": "var(--color-danger-text)"
+  },
+  {
+    "title": "Fin",
+    "description": "",
+    "bgColor": "var(--color-primary)",
+    "color": "var(--color-text-on-primary)"
+  }
+]

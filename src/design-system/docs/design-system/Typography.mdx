@@ -1,0 +1,32 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { FontFamilies, TypeScale, FontWeights, LineHeights } from "../blocks";
+import { fontFamilies, fontSizes, fontWeights, lineHeights } from "../../tokens";
+
+<Meta title="Design System/Typography" />
+
+# Typography
+
+Se usan fuentes del sistema, que no hay que descargar y se ven nativas en cada plataforma.
+
+## Familias
+
+<FontFamilies tokens={fontFamilies} />
+
+## Tamaños
+
+Escala en `rem`: respeta el tamaño de letra que el usuario configura en el navegador. La base es `--font-size-md` (16 px).
+
+<TypeScale tokens={fontSizes} />
+
+## Pesos
+
+<FontWeights tokens={fontWeights} />
+
+## Interlineado
+
+<LineHeights tokens={lineHeights} />
+
+## Títulos por defecto
+
+`base.css` asigna `h1`…`h6` a la escala: `h1 → 4xl`, `h2 → 3xl`, `h3 → 2xl`, `h4 → xl`, `h5 → lg`, `h6 → md`,
+con `--font-weight-semibold` y `--line-height-tight`.

@@ -1,0 +1,288 @@
+/* Styles for the Design System documentation blocks (built with the tokens themselves). */
+
+.dsdoc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  margin: var(--space-4) 0 var(--space-8);
+}
+
+.dsdoc-table th,
+.dsdoc-table td {
+  text-align: left;
+  vertical-align: middle;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-width-1) solid var(--gray-200);
+}
+
+.dsdoc-table th {
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-600);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dsdoc-muted {
+  color: var(--gray-600);
+}
+
+.dsdoc-value {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--gray-700);
+  white-space: nowrap;
+}
+
+.dsdoc-preview-cell {
+  width: 40%;
+}
+
+/* Copy button */
+.dsdoc-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--gray-100);
+  cursor: pointer;
+  font-size: var(--font-size-xs);
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+
+.dsdoc-copy code {
+  font-family: var(--font-mono);
+  color: var(--indigo-700);
+}
+
+.dsdoc-copy__hint {
+  color: var(--gray-500);
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--easing-standard);
+}
+
+.dsdoc-copy:hover {
+  border-color: var(--indigo-300);
+}
+
+.dsdoc-copy:hover .dsdoc-copy__hint {
+  opacity: 1;
+}
+
+/* Palettes */
+.dsdoc-palettes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: var(--space-4) 0 var(--space-8);
+}
+
+.dsdoc-palette__header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.dsdoc-palette__header h4 {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.dsdoc-palette__header span {
+  color: var(--gray-500);
+  font-size: var(--font-size-sm);
+}
+
+.dsdoc-palette__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: var(--space-2);
+}
+
+.dsdoc-swatch {
+  border: var(--border-width-1) solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--gray-0);
+}
+
+.dsdoc-swatch__color {
+  height: 56px;
+}
+
+.dsdoc-swatch__meta {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--gray-900);
+}
+
+.dsdoc-swatch__meta code {
+  font-family: var(--font-mono);
+  color: var(--gray-500);
+}
+
+/* Semantic (themed) */
+.dsdoc-themed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: var(--border-width-1) solid var(--color-border);
+  font-size: var(--font-size-xs);
+}
+
+.dsdoc-themed code {
+  font-family: var(--font-mono);
+}
+
+.dsdoc-themed__chip {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-md);
+  border: var(--border-width-1) solid var(--color-border);
+}
+
+/* Spacing / radius / borders / shadows / sizes */
+.dsdoc-space-bar {
+  height: var(--space-4);
+  min-width: 1px;
+  background: var(--indigo-400);
+  border-radius: var(--radius-sm);
+}
+
+.dsdoc-radius {
+  width: 64px;
+  height: 64px;
+  background: var(--indigo-100);
+  border: var(--border-width-2) solid var(--indigo-500);
+}
+
+.dsdoc-border {
+  width: 120px;
+  height: 40px;
+  border-style: solid;
+  border-color: var(--gray-700);
+  border-radius: var(--radius-md);
+}
+
+.dsdoc-shadow {
+  width: 120px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  background: var(--gray-0);
+  margin: var(--space-3);
+}
+
+.dsdoc-size {
+  background: var(--indigo-100);
+  border: var(--border-width-1) dashed var(--indigo-500);
+  border-radius: var(--radius-sm);
+}
+
+.dsdoc-lh {
+  margin: 0;
+  max-width: 320px;
+  font-size: var(--font-size-sm);
+  background: var(--indigo-50);
+}
+
+/* Motion */
+.dsdoc-motion {
+  width: 200px;
+  padding: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--gray-100);
+  cursor: pointer;
+}
+
+.dsdoc-motion__ball {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--indigo-600);
+}
+
+/* Showcase */
+.dsdoc-showcase {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-8);
+}
+
+.dsdoc-showcase__panel {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: var(--border-width-1) solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-sans);
+}
+
+.dsdoc-showcase__eyebrow {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-subtle);
+}
+
+.dsdoc-showcase__title {
+  margin: var(--space-2) 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.dsdoc-showcase__text {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.dsdoc-showcase__actions,
+.dsdoc-showcase__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.dsdoc-showcase__btn {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--control-padding-x-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.dsdoc-showcase__btn--primary {
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
+
+.dsdoc-badge {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.dsdoc-badge--success { background: var(--color-success-subtle); color: var(--color-success-text); }
+.dsdoc-badge--warning { background: var(--color-warning-subtle); color: var(--color-warning-text); }
+.dsdoc-badge--danger { background: var(--color-danger-subtle); color: var(--color-danger-text); }
+.dsdoc-badge--info { background: var(--color-info-subtle); color: var(--color-info-text); }

@@ -1,35 +1,27 @@
-.App {
-  /* text-align: center; */
+.app {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-    monospace;
-}
-
-html,
-body,
-.root,
-.App {
-  height: 100vh;
-  display: block;
-  /* background: #ddd; */
-}
-
-.container {
-  max-width: 1024px;
-  margin: auto;
-}
-
-body {
-  background: linear-gradient(45deg, #57003f 0%, #f57453 100%);
-  font-family: 'Ubuntu';
-}
-
-.container {
+.app__header {
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 100vh;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
 
+.app__header h1 {
+  margin: 0;
+}
+
+.app__section {
+  margin-bottom: var(--space-10);
+}
+
+.app__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
 }
